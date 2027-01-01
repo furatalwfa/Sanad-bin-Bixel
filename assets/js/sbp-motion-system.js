@@ -4,7 +4,29 @@
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 
- // Decorative depth layers are separate from readable content.
+
+ // Floating source-code windows create a visible engineering atmosphere.
+ const snippets=[
+  'const experience = {\\n  clarity: true,\\n  motion: "intentional",\\n  outcome: <span class="code-val">"measurable"</span>\\n};\\n\\n<span class="code-fn">render</span>(experience);',
+  'function <span class="code-fn">morph</span>(shape, target) {\\n  return <span class="code-key">transition</span>(shape, target, {\\n    duration: 920,\\n    easing: "cubic-bezier(.2,.75,.18,1)"\\n  });\\n}',
+  'const <span class="code-key">layout</span> = await compose({\\n  image: <span class="code-val">"move"</span>,\\n  typography: "kinetic",\\n  geometry: "organic"\\n});'
+ ];
+ document.querySelectorAll(".hero,.stack-section,.h-scroll-outer,.calc-sec").forEach((section,index)=>{
+  if(section.querySelector(".sbp-code-cloud"))return;
+  const cloud=document.createElement("div");cloud.className="sbp-code-cloud";cloud.setAttribute("aria-hidden","true");
+  const count=index===0?2:1;
+  for(let i=0;i<count;i++){
+   const windowEl=document.createElement("div");windowEl.className="sbp-code-window";
+   windowEl.style.setProperty("--code-x",(i*16-8)+"px");
+   windowEl.style.setProperty("--code-y",(i*22-10)+"px");
+   windowEl.style.setProperty("--code-r",(i%2?4:-5)+"deg");
+   windowEl.style.setProperty("--code-duration",(18+i*5+index*2)+"s");
+   const code=document.createElement("code");code.innerHTML=snippets[(index+i)%snippets.length];
+   windowEl.append(code);cloud.append(windowEl);
+  }
+  section.prepend(cloud);
+ });
+\n // Decorative depth layers are separate from readable content.
  [".hero",".stack-section",".h-scroll-outer",".calc-sec"].forEach((selector,index)=>{
   document.querySelectorAll(selector).forEach((section,i)=>{
    if(!section.querySelector(":scope > .sbp-motion-grid")){
@@ -18,9 +40,9 @@
 
  // Reveal paired copy and imagery with alternating directions.
  const motionTargets=[
-  [".sec-head","sbp-from-top"],[".method-copy","sbp-from-left"],[".visual-widget","sbp-scale-in"],
+  [".sec-head","sbp-from-top"],[".method-copy","sbp-from-left"],[".visual-widget","sbp-zoom-in"],
   [".slide-info","sbp-from-right"],[".ui-canvas","sbp-zoom-in"],[".est-grid","sbp-scale-in"],
-  [".hero .lead","sbp-from-bottom"],["footer .wrap","sbp-from-top"]
+  [".hero .lead","sbp-from-bottom"],[".hero-stage","sbp-scale-in"],["footer .wrap","sbp-from-top"]
  ];
  const targets=new Set();
  motionTargets.forEach(([selector,variant])=>document.querySelectorAll(selector).forEach((node,index)=>{
