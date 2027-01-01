@@ -3,44 +3,82 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>استوديو التصميم البصري المعماري | Visual Site Builder</title>
+  <meta name="theme-color" content="#101923" />
+  <title>استديو سند بن بكسل | منشئ المواقع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./studio.css" />
 </head>
 <body>
   <header class="sb-topbar">
-    <div class="sb-group">
-      <span class="sb-brand">❖ استوديو التصميم المعماري</span>
-      <select id="page-switcher" class="sb-sel" style="width:auto;padding:5px 10px;">
-        <option value="home">صفحة: الرئيسية</option>
-        <option value="privacy">صفحة: سياسة الخصوصية</option>
-        <option value="about">صفحة: من نحن</option>
-      </select>
-      <button type="button" class="sb-btn" id="btn-add-page">+ صفحة</button>
+    <div class="sb-brand-group">
+      <a class="sb-brand" href="./index.html" aria-label="سند بن بكسل">
+        <img src="./assets/sanad-geometric-mark.svg" alt="" />
+        <span><strong>سند بن بكسل</strong><small>استديو إنشاء المواقع</small></span>
+      </a>
+      <span class="sb-top-divider"></span>
+      <label class="sb-project-label">المشروع الحالي
+        <select id="page-switcher" class="sb-sel sb-page-select" aria-label="اختر الصفحة">
+          <option value="home">الرئيسية</option>
+          <option value="privacy">سياسة الخصوصية</option>
+          <option value="about">من نحن</option>
+        </select>
+      </label>
+      <button type="button" class="sb-btn sb-add-page" id="btn-add-page"><span>＋</span> صفحة جديدة</button>
     </div>
-    <div class="sb-group">
-      <button type="button" class="sb-btn active" data-vp="desktop">💻 حاسوب</button>
-      <button type="button" class="sb-btn" data-vp="tablet">📱 لوحي</button>
-      <button type="button" class="sb-btn" data-vp="mobile">📲 هاتف</button>
+    <div class="sb-top-center">
+      <span class="sb-save-dot"></span><span>تغييراتك محلية في هذه الجلسة</span>
     </div>
-    <div class="sb-group">
-      <button type="button" class="sb-btn" id="btn-toggle-edit">✎ التعديل المباشر: مُفعّل</button>
-      <button type="button" class="sb-btn primary" id="btn-export-html">⬇ تصدير الصفحة HTML</button>
+    <div class="sb-group sb-top-actions">
+      <div class="sb-device-switch" aria-label="حجم المعاينة">
+        <button type="button" class="sb-device active" data-vp="desktop" aria-label="معاينة الحاسوب" title="حاسوب">▰</button>
+        <button type="button" class="sb-device" data-vp="tablet" aria-label="معاينة الجهاز اللوحي" title="لوحي">▯</button>
+        <button type="button" class="sb-device" data-vp="mobile" aria-label="معاينة الهاتف" title="هاتف">▯</button>
+      </div>
+      <button type="button" class="sb-btn sb-preview-btn" id="btn-toggle-edit">✎ <span>التعديل المباشر: مُفعّل</span></button>
+      <button type="button" class="sb-btn sb-export-btn" id="btn-export-html"><span>تصدير الموقع</span><b>↗</b></button>
     </div>
   </header>
-  <div class="sb-workspace">
-    <aside class="sb-sidebar">
-      <div class="sb-tabs">
-        <button type="button" class="sb-tab active" data-tab="templates">القوالب والروابط</button>
-        <button type="button" class="sb-tab" data-tab="inspector">تحرير العناصر</button>
-        <button type="button" class="sb-tab" data-tab="media">مكتبة الصور</button>
-        <button type="button" class="sb-tab" data-tab="theme">الخطوط والألوان</button>
+
+  <main class="sb-workspace">
+    <section class="sb-canvas-area" aria-label="مساحة معاينة الموقع">
+      <div class="sb-canvas-toolbar">
+        <div class="sb-canvas-breadcrumb"><span class="sb-live-dot"></span><strong>معاينة مباشرة</strong><span>/</span><span id="sb-current-page-label">الرئيسية</span></div>
+        <div class="sb-canvas-hint">اختر أي نص أو عنصر داخل الصفحة لتعديله</div>
+        <div class="sb-canvas-tools"><span>100%</span><button type="button" aria-label="ملء مساحة المعاينة" title="ملء مساحة المعاينة">⛶</button></div>
       </div>
+      <div class="sb-canvas-stage">
+        <div class="sb-canvas-glow" aria-hidden="true"></div>
+        <div class="sb-frame-shell">
+          <div class="sb-frame-top"><span></span><span></span><span></span><small>معاينة الموقع</small></div>
+          <iframe id="sb-preview-frame" title="معاينة الموقع الحية"></iframe>
+        </div>
+      </div>
+      <div class="sb-bottom-hint"><span>⌘</span> انقر على المحتوى لتحديده <i></i> <span>↗</span> اسحب أفكارك إلى الصفحة في الإصدارات القادمة</div>
+    </section>
+
+    <aside class="sb-sidebar" aria-label="أدوات بناء الموقع">
+      <div class="sb-sidebar-heading">
+        <div><span class="sb-eyebrow">WEBSITE BUILDER</span><h1>ابنِ موقعك</h1><p>كل ما تحتاجه لتشكيل حضورك الرقمي.</p></div>
+        <span class="sb-sidebar-mark">✳</span>
+      </div>
+      <nav class="sb-tabs" aria-label="أدوات الاستديو">
+        <button type="button" class="sb-tab active" data-tab="templates"><span>▦</span>البداية</button>
+        <button type="button" class="sb-tab" data-tab="inspector"><span>⌁</span>تحرير</button>
+        <button type="button" class="sb-tab" data-tab="media"><span>▧</span>الوسائط</button>
+        <button type="button" class="sb-tab" data-tab="theme"><span>◐</span>الهوية</button>
+      </nav>
       <div class="sb-panel-body" id="sb-panel-container"></div>
+      <div class="sb-sidebar-footer"><span class="sb-footer-icon">✦</span><span><strong>صُنع ليكون بسيطاً</strong><small>أدوات واضحة. تحكم أكبر. موقعك بطريقتك.</small></span></div>
     </aside>
-    <main class="sb-canvas-wrap">
-      <iframe id="sb-preview-frame" title="معاينة الموقع الحي"></iframe>
-    </main>
-  </div>
+  </main>
   <script src="./studio.js"></script>
+  <script>
+    const pageSelect=document.getElementById('page-switcher');
+    const pageLabel=document.getElementById('sb-current-page-label');
+    pageSelect.addEventListener('change',()=>{pageLabel.textContent=pageSelect.options[pageSelect.selectedIndex]?.text.replace('صفحة: ','')||'الرئيسية';});
+    document.querySelector('.sb-canvas-tools button')?.addEventListener('click',()=>document.querySelector('.sb-frame-shell')?.classList.toggle('sb-frame-fit'));
+  </script>
 </body>
 </html>
