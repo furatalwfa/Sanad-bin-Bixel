@@ -343,3 +343,22 @@ footer:before{border-color:rgba(241,207,145,.24)!important;box-shadow:0 0 0 25px
  #h-outer .ui-canvas{flex-basis:230px!important;min-height:230px!important;height:230px!important}
  #h-outer .slide-info{min-height:0!important}
 }
+
+
+/* Portfolio visibility is structural: never hide the gallery behind reveal JS. */
+#h-outer [data-reveal],
+#h-outer .h-scroll-sticky,
+#h-outer #h-track,
+#h-outer .slide-card,
+#h-outer .slide-info,
+#h-outer .ui-canvas,
+#h-outer .ui-canvas::before,
+#h-outer .ui-canvas::after,
+footer[data-reveal]{
+ opacity:1!important;
+ visibility:visible!important;
+ transform:none!important;
+ filter:none!important;
+ clip-path:none!important;
+ animation:none!important;
+}
