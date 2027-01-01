@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>استوديو التصميم البصري المعماري | Visual Site Builder</title>
+  <link rel="stylesheet" href="./studio.css" />
+</head>
+<body>
+  <header class="sb-topbar">
+    <div class="sb-group">
+      <span class="sb-brand">❖ استوديو التصميم المعماري</span>
+      <select id="page-switcher" class="sb-sel" style="width:auto;padding:5px 10px;">
+        <option value="home">صفحة: الرئيسية</option>
+        <option value="privacy">صفحة: سياسة الخصوصية</option>
+        <option value="about">صفحة: من نحن</option>
+      </select>
+      <button type="button" class="sb-btn" id="btn-add-page">+ صفحة</button>
+    </div>
+    <div class="sb-group">
+      <button type="button" class="sb-btn active" data-vp="desktop">💻 حاسوب</button>
+      <button type="button" class="sb-btn" data-vp="tablet">📱 لوحي</button>
+      <button type="button" class="sb-btn" data-vp="mobile">📲 هاتف</button>
+    </div>
+    <div class="sb-group">
+      <button type="button" class="sb-btn" id="btn-toggle-edit">✎ التعديل المباشر: مُفعّل</button>
+      <button type="button" class="sb-btn primary" id="btn-export-html">⬇ تصدير الصفحة HTML</button>
+    </div>
+  </header>
+  <div class="sb-workspace">
+    <aside class="sb-sidebar">
+      <div class="sb-tabs">
+        <button type="button" class="sb-tab active" data-tab="templates">القوالب والروابط</button>
+        <button type="button" class="sb-tab" data-tab="inspector">تحرير العناصر</button>
+        <button type="button" class="sb-tab" data-tab="media">مكتبة الصور</button>
+        <button type="button" class="sb-tab" data-tab="theme">الخطوط والألوان</button>
+      </div>
+      <div class="sb-panel-body" id="sb-panel-container"></div>
+    </aside>
+    <main class="sb-canvas-wrap">
+      <iframe id="sb-preview-frame" title="معاينة الموقع الحي"></iframe>
+    </main>
+  </div>
+  <script src="./studio.js"></script>
+</body>
+</html>
