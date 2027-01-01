@@ -318,3 +318,11 @@ footer{background:var(--sbp-ink)!important;color:#c3ced1!important;border-top:0!
 @media(prefers-reduced-motion:reduce){
  .slide-card,.ui-canvas:before,.ui-body{transition:none!important}
 }
+
+/* Correct stacking: photographic layer must render above canvas background */
+.ui-canvas{position:relative!important;isolation:isolate!important;background-color:#1c3341!important}
+.ui-canvas:before{z-index:0!important;opacity:1!important;pointer-events:none!important}
+.ui-canvas:after{z-index:1!important;pointer-events:none!important}
+.ui-canvas>.ui-top,.ui-canvas>.ui-body,.ui-canvas>.ui-note{position:relative!important;z-index:2!important}
+.ui-canvas>.ui-body{background:rgba(255,253,248,.94)!important}
+@media(min-width:981px){.h-track{grid-template-columns:repeat(2,minmax(0,1fr))!important}.slide-card{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;grid-template-rows:1fr!important}}
