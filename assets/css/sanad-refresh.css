@@ -103,3 +103,56 @@ footer{border-color:rgba(255,255,255,.08);color:#929cab}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Brand direction refinement: editorial, architectural, restrained.
+   Avoid neon/AI-gradient conventions; keep the interface tactile and confident. */
+:root{
+  --bg:#101315;--surface:#191e20;--accent:#c8795c;--violet:#9b9182;
+  --cyan:#b7b0a3;--em:#a9b9a6;--ink:#f1eee7;--muted:#aaa69d;
+}
+body{
+ background:
+  radial-gradient(ellipse at 88% 4%,rgba(183,176,163,.055),transparent 34%),
+  linear-gradient(180deg,#111516 0%,#101315 58%,#141718 100%);
+}
+#spotlight{display:none}
+#prog{background:#c8795c}
+.mark{background:#c8795c;box-shadow:none;border-radius:10px}
+.btn{background:#c8795c;box-shadow:none;border-radius:8px}
+.btn:hover{background:#b96c51;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.grad-text{
+ background:none!important;-webkit-text-fill-color:#d18a6d!important;
+ color:#d18a6d;animation:none!important;
+}
+.orb{filter:blur(110px);opacity:.22;animation:none}
+.orb-1{background:rgba(200,121,92,.13)}
+.orb-2{background:rgba(183,176,163,.1)}
+.hero:after{border-color:rgba(226,219,207,.045);border-radius:8px;transform:rotate(-3deg)}
+.badge-live{border-radius:5px;background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.1)}
+.dot-em{background:#a9b9a6;box-shadow:none;animation:none}
+.eyebrow,.slide-cat{color:#c98a70}
+.k-row span[style*="var(--accent)"],.k-row span[style*="var(--violet)"],.k-row span[style*="var(--cyan)"],.k-row span[style*="var(--em)"]{color:#c9c0b3!important}
+.stack-section{background:transparent}
+.card-3d{border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.c-1,.c-2,.c-3,.c-4{background:#191f20}
+.step-tag{border-radius:5px;background:rgba(255,255,255,.035);color:#d5cfc4}
+.visual-widget{border-radius:10px;background:#111718}
+.bar-anim i{background:#c8795c}
+.slide-card{border-radius:12px;box-shadow:0 18px 48px rgba(0,0,0,.24)}
+.sp-btn.on,.chip.on{background:#c8795c;border-color:#c8795c}
+.ui-canvas{background:#202627}
+.ui-note{background:rgba(200,121,92,.12);color:#e9d6cb}
+.est-grid{border-radius:14px}
+.sum-box{border-radius:10px}
+.price{color:#d18a6d}
+.custom-card{border-radius:12px}
+#sbb-fab{background:#c8795c;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#sbb-studio{border-left-color:rgba(200,121,92,.35)}
+.st-tab.on,.st-card h4{color:#d18a6d}
+.st-tab.on{border-bottom-color:#c8795c}
+.st-btn:hover{background:#c8795c;border-color:#c8795c}
+.st-btn-acc{background:#c8795c}
+@media(prefers-reduced-motion:reduce){
+ .orb,.grad-text,.dot-em{animation:none!important}
+}
