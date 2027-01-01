@@ -156,3 +156,37 @@ body{
 @media(prefers-reduced-motion:reduce){
  .orb,.grad-text,.dot-em{animation:none!important}
 }
+
+
+/* Editorial motion system inspired by UXBERT's storytelling rhythm. */
+:root{--motion-ease:cubic-bezier(.22,.72,.18,1)}
+[data-reveal]{
+ opacity:0;
+ transform:translate3d(0,28px,0);
+ filter:blur(3px);
+ transition:opacity .8s var(--motion-ease),transform .9s var(--motion-ease),filter .8s var(--motion-ease);
+ transition-delay:var(--reveal-delay,0ms);
+ will-change:opacity,transform,filter;
+}
+[data-reveal="clip"]{transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--motion-ease),opacity .7s ease}
+[data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+[data-reveal="clip"].is-visible{clip-path:inset(0 0 0 0)}
+.hero .badge-live{--reveal-delay:80ms}
+.hero h1{--reveal-delay:180ms}
+.hero p.lead{--reveal-delay:300ms}
+.hero .wrap>div:last-child{--reveal-delay:420ms}
+.card-3d:nth-child(2){--reveal-delay:100ms}
+.card-3d:nth-child(3){--reveal-delay:160ms}
+.card-3d:nth-child(4){--reveal-delay:220ms}
+.slide-card:nth-child(2){--reveal-delay:90ms}
+.slide-card:nth-child(3){--reveal-delay:160ms}
+.sec-head h2{ text-wrap:balance }
+.hero h1,.sec-head h2,.slide-info h3{ text-wrap:balance }
+.k-row{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+ [data-reveal],[data-reveal="clip"]{
+  opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;
+  transition:none!important;will-change:auto;
+ }
+ .k-row{transform:none!important}
+}
