@@ -1,4 +1,4 @@
-<svg xmlns="http://w3.org" viewBox="0 0 800 420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
   <defs>
     <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B132B"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
     <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F3CA52"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>
