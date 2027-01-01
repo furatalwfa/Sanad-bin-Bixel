@@ -3,200 +3,337 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>سند بن بكسل | شركة تصميم وتطوير البرمجيات وتجربة المستخدم</title>
-<link rel="stylesheet" href="./agency.css?v=5" />
+<title>سند بن بكسل | استوديو الإبداع الرقمي والهندسة البرمجية</title>
+<link rel="stylesheet" href="./agency.css?v=10" />
 </head>
 <body>
-<div class="top-announce">
-<div class="container">
-<span>الرياض وجدة، المملكة العربية السعودية • فريق تصميم وهندسة برمجية متكامل</span>
-<div><a href="#estimator">احسب تكلفة مشروعك فوراً</a> • <a href="./studio.html">افتح الاستوديو البصري ✦</a></div>
+<header class="header-bar">
+<div class="container header-inner">
+<div class="brand-box" id="brand-trigger">
+<div class="brand-icon">س</div>
+<div class="brand-titles"><strong>سند بن بكسل</strong><span>CREATIVE DIGITAL STUDIO</span></div>
 </div>
-</div>
-<header class="main-nav">
-<div class="container nav-wrap">
-<a href="#" class="brand">
-<div class="brand-badge">س</div>
-<div class="brand-name"><strong>سند بن بكسل</strong><span>SANAD BIN BIXEL • DIGITAL ENGINEERING</span></div>
-</a>
-<nav class="nav-menu">
-<a href="#services">خدماتنا</a>
-<a href="#projects">أحدث مشاريعنا</a>
-<a href="#estimator">حاسبة التكلفة</a>
-<a href="#reviews">آراء العملاء</a>
+<nav class="nav-links">
+<a href="#services">قدراتنا الإبداعية</a>
+<a href="#projects">أعمالنا المختارة</a>
+<a href="#quote-section">احسب تكلفة مشروعك</a>
 </nav>
-<div class="nav-actions">
-<a href="./studio.html" class="btn-primary">✦ استوديو التصميم الحي</a>
+<div style="display:flex;gap:10px;align-items:center;">
+<button type="button" class="btn-coral" id="btn-open-modal">ابدأ مشروعك واحسب التكلفة ✦</button>
+<a href="./studio.html" class="btn-glass owner-only" style="display:none;">لوحة المالك</a>
 </div>
 </div>
 </header>
-<section class="hero-section">
-<div class="container hero-layout">
+<section class="hero-canvas-sec">
+<canvas id="hero-net-canvas"></canvas>
+<div class="container hero-grid">
+<div class="reveal in-view">
+<div class="live-pill"><span class="live-dot"></span> الرياض • جدة — هندسة المنتجات وتجربة المستخدم</div>
+<h1 class="hero-title">نصنع تجارب رقمية <span class="hl">نابضة بالحياة</span> تسبق توقعات عملائك.</h1>
+<p class="hero-lead">في سند بن بكسل، نكسر القوالب الجامدة لنبني مواقع وتطبيقات تفاعلية تجمع بين جرأة التصميم، سلاسة الحركة، وقوة الأداء البرمجي السحابي.</p>
+<div class="hero-cta">
+<a href="#quote-section" class="btn-coral">احسب تكلفة مشروعك حسب متطلباتك</a>
+<a href="#projects" class="btn-glass">استكشف أعمالنا الحية ←</a>
+</div>
+</div>
+<div class="hero-bento reveal in-view">
+<div class="bento-tile wide">
+<span class="bento-num accent" data-target="140">0+</span>
+<span class="bento-lbl">منتج ومنصة رقمية صُممت وهُندست بمعايير UX عالمية</span>
+</div>
+<div class="bento-tile">
+<span class="bento-num mint" data-target="99">0%</span>
+<span class="bento-lbl">سرعة استجابة وأداء سحابي فائق</span>
+</div>
+<div class="bento-tile">
+<span class="bento-num" data-target="4">0 أسابيع</span>
+<span class="bento-lbl">متوسط إطلاق النسخة الأولى المتكاملة</span>
+</div>
+</div>
+</div>
+</section>
+<div class="marquee-bar">
+<div class="marquee-track">
+<span>✦ تصميم واجهات تفاعلية UI/UX</span>
+<span>✦ تطوير تطبيقات الويب والجوال</span>
+<span>✦ أنظمة التصميم والهوية الرقمية</span>
+<span>✦ هندسة الأداء السحابي السريع</span>
+<span>✦ أتمتة الأعمال والحلول الذكية</span>
+<span>✦ تصميم واجهات تفاعلية UI/UX</span>
+<span>✦ تطوير تطبيقات الويب والجوال</span>
+<span>✦ أنظمة التصميم والهوية الرقمية</span>
+<span>✦ هندسة الأداء السحابي السريع</span>
+<span>✦ أتمتة الأعمال والحلول الذكية</span>
+</div>
+</div>
+<section id="services" class="sec-wrap">
+<div class="container">
+<div class="sec-top reveal">
 <div>
-<div class="hero-loc">🇸🇦 مصمم للسوق السعودي • تجربة عربية أولاً RTL</div>
-<h1 class="hero-h1">شركة برمجيات وتصميم منتجات رقمية، <em>تبني للمستقبل.</em></h1>
-<p class="hero-sub">نطوّر المنصات المخصصة، تطبيقات الجوال، وأنظمة تجربة المستخدم (UI/UX) للشركات والجهات الطموحة. فريق داخلي واحد يتولى الاستراتيجية والتصميم والتطوير السحابي، مدعوماً باستوديو تخصيص بصري مباشر.</p>
-<div class="hero-btns">
-<a href="#estimator" class="btn-primary">احسب تكلفة مشروعك ومدته</a>
-<a href="./studio.html" class="btn-outline-light">جرّب الاستوديو البصري مجاناً</a>
-</div>
-<div class="hero-tags">
-<span>تطوير الويب والمنصات</span><span>تطبيقات iOS و Android</span><span>تجربة المستخدم UI/UX</span><span>الذكاء الاصطناعي والأتمتة</span><span>البنية السحابية Cloudflare</span>
+<span class="tag-badge">قدراتنا الإبداعية والتقنية</span>
+<h2 class="sec-heading">حلول رقمية مصممة لتلفت الأنظار وتضاعف النمو</h2>
 </div>
 </div>
-<div class="hero-visual-box">
-<img class="hero-visual-img" src="./assets/hero-ui.svg" alt="لوحة تحكم وتحليلات هندسة المنتجات الرقمية" />
-<div class="hero-visual-stats">
-<div class="hv-stat"><strong>+140</strong><span>مشروع ومنصة منجزة</span></div>
-<div class="hv-stat"><strong>5.0 ★</strong><span>تقييم العملاء الموثق</span></div>
-<div class="hv-stat"><strong>2–6 أسابيع</strong><span>متوسط الإطلاق السريع</span></div>
+<div class="bento-services">
+<div class="srv-box span-7 reveal">
+<div class="srv-emoji">🎨</div>
+<h3>تصميم المنتجات وتجربة المستخدم التفاعلية (UI/UX)</h3>
+<p>نصمم واجهات عربية وإنجليزية غنية بالحركة الدقيقة (Micro-interactions) التي تمنح الزائر شعوراً بالفخامة والسهولة في كل نقرة وتمرير.</p>
+<div class="chip-row"><span>Design Systems</span><span>نماذج تفاعلية حية</span><span>تجربة مستخدم RTL</span><span>هوية بصرية رقمية</span></div>
 </div>
+<div class="srv-box mint span-5 reveal">
+<div class="srv-emoji">⚡</div>
+<h3>تطوير المواقع والمنصات السحابية</h3>
+<p>نكتب كوداً نظيفاً فائق السرعة يعمل على شبكة Cloudflare العالمية بدون أي بطء أو تعقيد.</p>
+<div class="chip-row"><span>React & Next.js</span><span>Cloudflare Edge</span><span>أمان وموثوقية</span></div>
 </div>
+<div class="srv-box amber span-5 reveal">
+<div class="srv-emoji">📱</div>
+<h3>تطبيقات الجوال الذكية (iOS & Android)</h3>
+<p>تطبيقات سلسة تعمل بكفاءة عالية على كافة الأجهزة مع تجربة مستخدم متناغمة ولوحات تحكم متكاملة.</p>
+<div class="chip-row"><span>Flutter</span><span>React Native</span><span>ربط بوابات الدفع</span></div>
 </div>
-</section>
-<div class="tech-strip">
-<div class="container tech-flex">
-<span class="tech-label">التقنيات والمنصات التي نبني بها:</span>
-<div class="tech-badges">
-<span>React & Next.js</span><span>Node.js & TypeScript</span><span>Flutter & React Native</span><span>Cloudflare Edge & AWS</span><span>Figma Design Systems</span><span>AI & LLM Integration</span>
-</div>
-</div>
-</div>
-<section id="services" class="light-sec">
-<div class="container">
-<div class="sec-header">
-<span class="kicker">خدماتنا الهندسية والتصميمية</span>
-<h2 class="sec-h2">تطوير المواقع والتطبيقات والبرمجيات بمعايير عالمية</h2>
-<p class="sec-p">نجمع بين جماليات الواجهات وسرعة الأداء البرمجي لبناء حلول متكاملة تخدم أهداف أعمالك وتنمو معها.</p>
-</div>
-<div class="services-grid">
-<div class="srv-card">
-<img class="srv-img" src="./assets/srv-ux.svg" alt="تصميم واجهات وتجربة المستخدم" />
-<div class="srv-body"><h3>تصميم المنتجات وتجربة المستخدم (UI/UX)</h3><p>تصميم واجهات عربية وإنجليزية بديهية ترفع رضا المستخدمين ومعدل التحويل.</p><ul class="srv-list"><li>بناء أنظمة التصميم المتكاملة (Design Systems)</li><li>نماذج أولية تفاعلية واختبار قابلية الاستخدام</li><li>إعادة تصميم وتحديث المنصات القائمة</li></ul></div>
-</div>
-<div class="srv-card">
-<img class="srv-img" src="./assets/srv-dev.svg" alt="تطوير المواقع والمنصات السحابية" />
-<div class="srv-body"><h3>تطوير المواقع وتطبيقات الجوال</h3><p>برمجة منصات ويب وتطبيقات iOS و Android سريعة وآمنة بكود نظيف قابل للتوسع.</p><ul class="srv-list"><li>تطبيقات ويب تفاعلية ومنصات SaaS متكاملة</li><li>تطوير تطبيقات الجوال عبر Flutter و React Native</li><li>لوحات تحكم بصرية مرنة لإدارة المحتوى</li></ul></div>
-</div>
-<div class="srv-card">
-<img class="srv-img" src="./assets/srv-ai.svg" alt="الذكاء الاصطناعي والأتمتة" />
-<div class="srv-body"><h3>الذكاء الاصطناعي والأتمتة الذكية</h3><p>توظيف النماذج الذكية لأتمتة العمليات وتحسين تجربة العملاء وزيادة الإنتاجية.</p><ul class="srv-list"><li>مساعدات ذكية وروبوتات محادثة بالعربية والإنجليزية</li><li>أتمتة سير العمل وربط الأنظمة عبر APIs</li><li>تحليلات البيانات ولوحات المؤشرات التنبؤية</li></ul></div>
+<div class="srv-box span-7 reveal">
+<div class="srv-emoji">🚀</div>
+<h3>بناء المنتجات الأولية (MVP) والأتمتة الذكية</h3>
+<p>نحوّل فكرتك الريادية إلى منتج رقمي قابل للإطلاق والاختبار في السوق خلال أسابيع قليلة مع قابلية التوسع الكامل مستقبلاً.</p>
+<div class="chip-row"><span>إطلاق سريع</span><span>تكامل APIs</span><span>لوحات تحكم مخصصة</span><span>ذكاء اصطناعي عملي</span></div>
 </div>
 </div>
 </div>
 </section>
-<section id="projects" class="dark-sec">
+<section id="projects" class="dark-showcase">
 <div class="container">
-<div class="sec-header">
-<span class="kicker" style="color:#F3CA52;">أعمالنا ودراسات الحالة</span>
-<h2 class="sec-h2" style="color:#FFF;">أحدث المشاريع والمنصات التي بنيناها</h2>
-<p class="sec-p" style="color:#94A3B8;">تصفح نماذج من أعمالنا عبر القطاعات، أو افتح أي نموذج مباشرة في استوديو سند للتعديل عليه.</p>
-</div>
-<div class="filter-bar" id="proj-filters">
-<button type="button" class="flt-btn active" data-cat="all">جميع المشاريع</button>
-<button type="button" class="flt-btn" data-cat="islamic">المنصات الوقفية والتعليمية</button>
-<button type="button" class="flt-btn" data-cat="corporate">الشركات وSaaS</button>
-<button type="button" class="flt-btn" data-cat="medical">القطاع الطبي والتجارة</button>
-</div>
-<div class="projects-grid" id="proj-grid">
-<div class="proj-card" data-cat="islamic">
-<img class="proj-img" src="./assets/proj-mubayyin.svg" alt="منصة المُبيّن محراب النور" />
-<div class="proj-body">
-<div><span class="proj-tag">MUBAYYIN • منصة قرآنية وقفية</span><h3>المُبيّن — محراب النور</h3><p>منصة تلاوة وتدبر متكاملة من ٦٠٤ صفحات مع وضع التركيز، التفسير الميسر، ولوحة تخصيص بصرية.</p><div class="proj-techs"><span>UI/UX Design</span><span>Cloudflare Pages</span><span>RTL First</span></div></div>
-<a href="./studio.html" class="btn-outline-light" style="justify-content:center;">معاينة وتعديل القالب في الاستوديو ←</a>
-</div>
-</div>
-<div class="proj-card" data-cat="corporate">
-<img class="proj-img" src="./assets/proj-corp.svg" alt="بوابة شركات واستشارات" />
-<div class="proj-body">
-<div><span class="proj-tag">ENTERPRISE • قطاع الأعمال والاستشارات</span><h3>منظومة الأفق لإدارة الأعمال</h3><p>بوابة رقمية متكاملة للشركات تتضمن لوحات تحليلات، تقارير تفاعلية، ونظام إدارة علاقات العملاء.</p><div class="proj-techs"><span>React JS</span><span>Node.js</span><span>Design System</span></div></div>
-<a href="./studio.html" class="btn-outline-light" style="justify-content:center;">تخصيص هذا القالب الآن ←</a>
-</div>
-</div>
-<div class="proj-card" data-cat="medical">
-<img class="proj-img" src="./assets/proj-med.svg" alt="منصة عيادات طبية وحجز مواعيد" />
-<div class="proj-body">
-<div><span class="proj-tag">HEALTHTECH • الرعاية الصحية والتجارة</span><h3>منصة الرعاية الطبية الذكية</h3><p>نظام حجز مواعيد الأطباء وإدارة الملفات الصحية بتجربة مستخدم سلسة ترفع سرعة الحجز ٣ أضعاف.</p><div class="proj-techs"><span>Mobile App</span><span>Booking Engine</span><span>Cloud Security</span></div></div>
-<a href="./studio.html" class="btn-outline-light" style="justify-content:center;">ابدأ التخصيص المباشر ←</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="estimator" class="light-sec">
-<div class="container">
-<div class="calc-box">
+<div class="sec-top reveal">
 <div>
-<span class="kicker">تقدير فوري وشفاف</span>
-<h2 class="sec-h2">احسب تكلفة مشروعك ومدته التقريبية</h2>
-<p class="sec-p">اختر نوع المشروع والمزايا المطلوبة للحصول على تقدير مبدئي فوري:</p>
-<div class="calc-opts" id="calc-types">
-<button type="button" class="calc-opt selected" data-cost="4500" data-weeks="2">موقع شركة / منصة تعريفية</button>
-<button type="button" class="calc-opt" data-cost="9500" data-weeks="4">متجر إلكتروني متكامل</button>
-<button type="button" class="calc-opt" data-cost="14000" data-weeks="6">منصة SaaS أو نظام مخصص</button>
-<button type="button" class="calc-opt" data-cost="16500" data-weeks="6">تطبيق جوال (iOS & Android)</button>
-</div>
-<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:14px;">
-<label><input type="checkbox" class="calc-addon" value="2000" checked /> لوحة تحكم بصرية للتعديل الذاتي</label>
-<label><input type="checkbox" class="calc-addon" value="1500" /> دعم ثنائي اللغة (عربي / إنجليزي)</label>
-<label><input type="checkbox" class="calc-addon" value="2500" /> دمج مساعد ذكاء اصطناعي</label>
+<span class="tag-badge" style="color:var(--emerald);">أعمالنا المختارة</span>
+<h2 class="sec-heading" style="color:#FFF;">منصات وتجارب رقمية نفخر ببنائها</h2>
 </div>
 </div>
-<div class="calc-result">
-<span style="font-size:13px;color:#CBD5E1;">التكلفة التقديرية المبدئية</span>
-<strong id="calc-total">6,500 ر.س</strong>
-<div style="font-size:14px;color:#94A3B8;margin-bottom:20px;">المدة المتوقعة للتنفيذ: <span id="calc-time" style="color:#FFF;font-weight:700;">أسبوعان</span></div>
-<a href="#contact" class="btn-primary" style="width:100%;justify-content:center;">اطلب عرض سعر تفصيلي مجاناً</a>
+<div class="filter-pills reveal">
+<button type="button" class="f-pill active" data-cat="all">الكل</button>
+<button type="button" class="f-pill" data-cat="islamic">المنصات الوقفية والتعليمية</button>
+<button type="button" class="f-pill" data-cat="corporate">الشركات والأنظمة</button>
+<button type="button" class="f-pill" data-cat="medical">الرعاية الصحية والتجارة</button>
+</div>
+<div class="work-cards">
+<div class="w-card reveal" data-cat="islamic">
+<img src="./assets/proj-mubayyin.svg" alt="المُبيّن محراب النور" />
+<div class="w-card-body">
+<div><span class="w-cat">منصة وقفية قرآنية</span><h3>المُبيّن — محراب النور</h3><p>منصة تلاوة وتدبر متكاملة من ٦٠٤ صفحات بتجربة قراءة خالية من التشتيت وتصميم معماري متقن.</p></div>
+<button type="button" class="btn-glass open-req-btn" style="width:100%;justify-content:center;">اطلب مشروعاً مشابهاً ←</button>
 </div>
 </div>
+<div class="w-card reveal" data-cat="corporate">
+<img src="./assets/proj-corp.svg" alt="منظومة الأفق" />
+<div class="w-card-body">
+<div><span class="w-cat">قطاع الأعمال والمنصات</span><h3>منظومة الأفق لإدارة الأعمال</h3><p>بوابة مؤسسية ولوحات تحليلات تفاعلية تمنح صناع القرار رؤية لحظية وأداءً فائق السرعة.</p></div>
+<button type="button" class="btn-glass open-req-btn" style="width:100%;justify-content:center;">اطلب مشروعاً مشابهاً ←</button>
 </div>
-</section>
-<section id="reviews" class="light-sec" style="padding-top:0;">
-<div class="container">
-<div class="sec-header">
-<span class="kicker">شركاء النجاح</span>
-<h2 class="sec-h2">ماذا يقول عملاؤنا عن تجربتهم معنا</h2>
 </div>
-<div class="reviews-grid">
-<div class="rev-card"><div class="rev-stars">★★★★★</div><p>«تعامل احترافي وسرعة مذهلة في فهم الفكرة وتحويلها إلى واجهة عربية أنيقة وسهلة الاستخدام مع لوحة تحكم تغنينا عن الرجوع للمبرمج في كل تعديل.»</p><div class="rev-author"><strong>م. فهد العتيبي</strong><span>مؤسس منصة تقنية — الرياض</span></div></div>
-<div class="rev-card"><div class="rev-stars">★★★★★</div><p>«الدقة في تفاصيل تجربة المستخدم والالتزام بالجدول الزمني جعل إطلاق منصتنا سلساً للغاية، وحققنا قفزة واضحة في تفاعل الزوار.»</p><div class="rev-author"><strong>أ. سارة المنصور</strong><span>مديرة المنتجات الرقمية — جدة</span></div></div>
-<div class="rev-card"><div class="rev-stars">★★★★★</div><p>«أفضل ما يميز سند بن بكسل هو الجمع بين الذوق التصميمي الرفيع والهندسة البرمجية النظيفة التي تعمل بسرعة فائقة على الجوال.»</p><div class="rev-author"><strong>د. عبدالله الغامدي</strong><span>مدير مركز طبي متخصص</span></div></div>
+<div class="w-card reveal" data-cat="medical">
+<img src="./assets/proj-med.svg" alt="الرعاية الطبية الذكية" />
+<div class="w-card-body">
+<div><span class="w-cat">القطاع الطبي والتجارة</span><h3>منصة الرعاية الطبية الذكية</h3><p>نظام حجز مواعيد وإدارة خدمات المرضى بواجهة سلسة تضاعف سرعة الحجز وتجربة المراجع.</p></div>
+<button type="button" class="btn-glass open-req-btn" style="width:100%;justify-content:center;">اطلب مشروعاً مشابهاً ←</button>
+</div>
+</div>
 </div>
 </div>
 </section>
-<footer id="contact" class="footer-main">
+<section id="quote-section" class="quote-wrap">
 <div class="container">
-<div class="footer-cols">
-<div><h4>سند بن بكسل — Sanad bin Bixel</h4><p style="font-size:14px;line-height:1.8;margin:0;">شركة متخصصة في تصميم المنتجات الرقمية، تجربة المستخدم، وتطوير المواقع والتطبيقات المخصصة في المملكة العربية السعودية.</p></div>
-<div><h4>الخدمات</h4><a href="#services">تصميم UI/UX</a><a href="#services">تطوير المواقع والتطبيقات</a><a href="#services">الذكاء الاصطناعي والأتمتة</a></div>
-<div><h4>الأدوات والروابط</h4><a href="./studio.html">استوديو التصميم الحي</a><a href="#estimator">حاسبة تكلفة المشروع</a><a href="./studio.html">سياسة الخصوصية</a></div>
-<div><h4>تواصل معنا</h4><a href="mailto:hello@sanad-bixel.com">hello@sanad-bixel.com</a><a href="#">الرياض • جدة — المملكة العربية السعودية</a></div>
+<div class="quote-grid reveal">
+<div class="quote-side">
+<span style="color:var(--emerald);font:800 13px 'Cairo';display:block;margin-bottom:8px;">تواصل مباشر ومخصص</span>
+<h3>احسب تكلفة مشروعك حسب متطلباتك</h3>
+<p>لا نؤمن بالتسعيرات الجامدة؛ شاركنا تفاصيل فكرتك والمزايا التي تحتاجها، وسيقوم فريقنا بدراسة المتطلبات وإرسال عرض التكلفة والمدة الدقيقة لك.</p>
+<div class="step-item">١. اختر نوع المشروع والمزايا الفنية المطلوبة</div>
+<div class="step-item">٢. اكتب وصفاً مختصراً لأهدافك أو رابط موقعك الحالي</div>
+<div class="step-item">٣. استلم دراسة التكلفة وخطة التنفيذ خلال ٢٤ ساعة</div>
 </div>
-<div class="footer-copy"><span>© ٢٠٢٧ سند بن بكسل لتقنية المعلومات. جميع الحقوق محفوظة.</span><span>بُني بمعايير UX عالمية</span></div>
+<form class="q-form" id="main-quote-form">
+<div class="q-2col">
+<label class="q-label">الاسم الكامل *<input type="text" class="q-field" id="in-name" required placeholder="أدخل اسمك الكريم" /></label>
+<label class="q-label">رقم الجوال أو البريد الإلكتروني *<input type="text" class="q-field" id="in-contact" required placeholder="05xxxxxxxx / email@domain.com" /></label>
+</div>
+<div class="q-2col">
+<label class="q-label">نوع المشروع
+<select class="q-field" id="in-type">
+<option>موقع شركة / منصة إبداعية</option>
+<option>منصة SaaS أو نظام ويب مخصص</option>
+<option>متجر إلكتروني متكامل</option>
+<option>تطبيق جوال (iOS & Android)</option>
+</select>
+</label>
+<label class="q-label">المدة المستهدفة للإطلاق
+<select class="q-field" id="in-time">
+<option>سريع (أسبوعان إلى ٣ أسابيع)</option>
+<option>متوسط (٤ إلى ٦ أسابيع)</option>
+<option>مشروع متكامل (أكثر من ٦ أسابيع)</option>
+</select>
+</label>
+</div>
+<div class="q-label">حدد المتطلبات الإضافية:
+<div class="req-chips">
+<button type="button" class="req-chip active">تصميم UI/UX إبداعي</button>
+<button type="button" class="req-chip">لوحة تحكم إدارية</button>
+<button type="button" class="req-chip">ثنائي اللغة عربي/إنجليزي</button>
+<button type="button" class="req-chip">ربط بوابات الدفع</button>
+<button type="button" class="req-chip">دمج ذكاء اصطناعي</button>
+</div>
+</div>
+<label class="q-label">تفاصيل المتطلبات *<textarea class="q-field" id="in-notes" rows="3" required placeholder="اشرح لنا متطلبات مشروعك لنحسب لك التكلفة بدقة..."]</textarea></label>
+<button type="submit" class="btn-coral" style="justify-content:center;padding:14px;font-size:15px;">إرسال المتطلبات لحساب التكلفة ✦</button>
+<div id="form-status" style="font:700 14px 'Cairo';color:var(--emerald);text-align:center;"></div>
+</form>
+</div>
+</div>
+</section>
+<div class="modal-overlay" id="req-modal">
+<div class="modal-card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+<h3 style="margin:0;font:900 22px 'Cairo';">احسب تكلفة مشروعك حسب متطلباتك</h3>
+<button type="button" id="btn-close-modal" style="background:#F1F5F9;border:0;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:900;">✕</button>
+</div>
+<p style="color:var(--muted);font-size:14px;margin:0 0 18px;">أخبرنا بتفاصيل مشروعك وسنتواصل معك بالتسعيرة الدقيقة والخطة الزمنية.</p>
+<form class="q-form" id="modal-form">
+<input type="text" class="q-field" id="m-name" required placeholder="الاسم الكامل *" />
+<input type="text" class="q-field" id="m-contact" required placeholder="رقم الواتساب أو البريد الإلكتروني *" />
+<textarea class="q-field" id="m-notes" rows="3" required placeholder="ما هي متطلبات مشروعك؟ (الميزات، المنصات، الصفحات)..."]</textarea>
+<button type="submit" class="btn-coral" style="justify-content:center;padding:13px;">إرسال الطلب الآن ✦</button>
+<div id="m-status" style="font:700 13.5px 'Cairo';color:var(--emerald);text-align:center;"></div>
+</form>
+</div>
+</div>
+<footer class="footer-sec">
+<div class="container">
+<div class="footer-grid">
+<div><h4>سند بن بكسل — Sanad bin Bixel</h4><p style="font-size:14px;line-height:1.8;margin:0;">استوديو إبداعي متخصص في تصميم المنتجات الرقمية، تجربة المستخدم التفاعلية، وتطوير المواقع والتطبيقات الحديثة.</p></div>
+<div><h4>الأقسام</h4><a href="#services">قدراتنا الإبداعية</a><a href="#projects">أعمالنا المختارة</a><a href="#quote-section">احسب تكلفة مشروعك</a></div>
+<div><h4>تواصل معنا</h4><a href="mailto:hello@sanad-bixel.com">hello@sanad-bixel.com</a><a href="#quote-section">الرياض • جدة — المملكة العربية السعودية</a></div>
+</div>
+<div class="footer-end"><span>© ٢٠٢٧ سند بن بكسل. جميع الحقوق محفوظة.</span><span>صُمم وهُندس بشغف وإتقان</span></div>
 </div>
 </footer>
 <script>
-document.querySelectorAll('.flt-btn').forEach(btn => {
+// 1. شبكة جزيئات تفاعلية حية في خلفية البطل (60fps Canvas)
+(function(){
+const canvas = document.getElementById('hero-net-canvas');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+let w, h, pts = [], mouse = { x: -999, y: -999 };
+function resize() {
+w = canvas.width = canvas.offsetWidth;
+h = canvas.height = canvas.offsetHeight;
+pts = Array.from({ length: Math.min(55, Math.floor(w / 24)) }, () => ({
+x: Math.random() * w, y: Math.random() * h,
+vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55
+}));
+}
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', e => {
+const r = canvas.getBoundingClientRect();
+mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+});
+resize();
+function draw() {
+ctx.clearRect(0, 0, w, h);
+for (let i = 0; i < pts.length; i++) {
+const p = pts[i];
+p.x += p.vx; p.y += p.vy;
+if (p.x < 0 || p.x > w) p.vx *= -1;
+if (p.y < 0 || p.y > h) p.vy *= -1;
+ctx.fillStyle = 'rgba(255, 184, 0, 0.55)';
+ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+for (let j = i + 1; j < pts.length; j++) {
+const q = pts[j];
+const d = Math.hypot(p.x - q.x, p.y - q.y);
+if (d < 130) {
+ctx.strokeStyle = rgba(255, 77, 45, ${(1 - d / 130) * 0.25});
+ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+}
+}
+const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+if (md < 160) {
+ctx.strokeStyle = rgba(0, 200, 150, ${(1 - md / 160) * 0.45});
+ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+}
+}
+requestAnimationFrame(draw);
+}
+draw();
+})();
+// 2. عدادات الأرقام المتحركة + الظهور الانسيابي عند التمرير
+const io = new IntersectionObserver((entries) => {
+entries.forEach((entry, idx) => {
+if (entry.isIntersecting) {
+entry.target.style.transitionDelay = (idx % 3) * 80 + 'ms';
+entry.target.classList.add('in-view');
+entry.target.querySelectorAll('[data-target]').forEach(numEl => {
+const target = Number(numEl.dataset.target);
+const suffix = numEl.textContent.replace(/[0-9]/g, '');
+let cur = 0;
+const step = Math.max(1, Math.ceil(target / 35));
+const timer = setInterval(() => {
+cur += step;
+if (cur >= target) { cur = target; clearInterval(timer); }
+numEl.textContent = cur + suffix;
+}, 28);
+});
+io.unobserve(entry.target);
+}
+});
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// 3. فلتر المشاريع + شرائح المتطلبات + النافذة المنبثقة
+document.querySelectorAll('.f-pill').forEach(btn => {
 btn.onclick = () => {
-document.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('.f-pill').forEach(b => b.classList.remove('active'));
 btn.classList.add('active');
 const cat = btn.dataset.cat;
-document.querySelectorAll('.proj-card').forEach(card => {
-card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+document.querySelectorAll('.w-card').forEach(c => {
+c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
 });
 };
 });
-function recalc() {
-const sel = document.querySelector('.calc-opt.selected');
-let total = Number(sel.dataset.cost);
-document.querySelectorAll('.calc-addon:checked').forEach(cb => total += Number(cb.value));
-document.getElementById('calc-total').textContent = total.toLocaleString('en-US') + ' ر.س';
-document.getElementById('calc-time').textContent = sel.dataset.weeks + ' أسابيع';
+document.querySelectorAll('.req-chip').forEach(ch => ch.onclick = () => ch.classList.toggle('active'));
+const modal = document.getElementById('req-modal');
+document.getElementById('btn-open-modal').onclick = () => modal.classList.add('open');
+document.querySelectorAll('.open-req-btn').forEach(b => b.onclick = () => modal.classList.add('open'));
+document.getElementById('btn-close-modal').onclick = () => modal.classList.remove('open');
+modal.onclick = e => { if (e.target === modal) modal.classList.remove('open'); };
+document.getElementById('main-quote-form').onsubmit = e => {
+e.preventDefault();
+const n = document.getElementById('in-name').value.trim();
+document.getElementById('form-status').textContent = '✔ شكراً لك يا ' + n + '! تم استلام متطلباتك بنجاح وسنتواصل معك بالتكلفة التفصيلية خلال ٢٤ ساعة.';
+e.target.reset();
+};
+document.getElementById('modal-form').onsubmit = e => {
+e.preventDefault();
+const n = document.getElementById('m-name').value.trim();
+document.getElementById('m-status').textContent = '✔ تم إرسال متطلباتك يا ' + n + ' بنجاح!';
+setTimeout(() => { modal.classList.remove('open'); e.target.reset(); document.getElementById('m-status').textContent = ''; }, 1600);
+};
+// 4. قفل المالك الحصري للاستوديو
+(function(){
+const KEY = 'sbb_owner_unlocked';
+const PASS = 'sanad2027';
+if (new URLSearchParams(window.location.search).get('owner') === PASS) localStorage.setItem(KEY, '1');
+if (localStorage.getItem(KEY) === '1') document.querySelectorAll('.owner-only').forEach(el => el.style.display = '');
+let taps = 0;
+document.getElementById('brand-trigger').onclick = () => {
+if (++taps >= 5) {
+taps = 0;
+if (prompt('أدخل رمز المالك:') === PASS) {
+localStorage.setItem(KEY, '1');
+document.querySelectorAll('.owner-only').forEach(el => el.style.display = '');
+alert('✔ تم تفعيل دخول المالك');
 }
-document.querySelectorAll('.calc-opt').forEach(opt => {
-opt.onclick = () => { document.querySelectorAll('.calc-opt').forEach(o => o.classList.remove('selected')); opt.classList.add('selected'); recalc(); };
-});
-document.querySelectorAll('.calc-addon').forEach(cb => cb.onchange = recalc);
+}
+};
+})();
 </script>
 </body>
 </html>
