@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
@@ -250,14 +250,14 @@ for (let j = i + 1; j < pts.length; j++) {
 const q = pts[j];
 const d = Math.hypot(p.x - q.x, p.y - q.y);
 if (d < 130) {
-ctx.strokeStyle = rgba(255, 77, 45, ${(1 - d / 130) * 0.25});
+ctx.strokeStyle = `rgba(255, 77, 45, ${(1 - d / 130) * 0.25})`;
 ctx.lineWidth = 1;
 ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
 }
 }
 const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
 if (md < 160) {
-ctx.strokeStyle = rgba(0, 200, 150, ${(1 - md / 160) * 0.45});
+ctx.strokeStyle = `rgba(0, 200, 150, ${(1 - md / 160) * 0.45})`;
 ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
 }
 }
