@@ -7,7 +7,7 @@
   [".stack-section .sec-head","right"],[".card-3d:nth-child(odd)","left"],
   [".card-3d:nth-child(even)","right"],[".h-scroll-sticky > div","type"],
   [".slide-card:nth-child(odd)","warp"],[".slide-card:nth-child(even)","bottom"],
-  [".calc-sec .sec-head","top"],[".est-grid","flash"],["footer","warp"]
+  [".calc-sec .sec-head","top"],[".est-grid","flash"]
  ];
  const assigned = new Map();
  plan.forEach(([selector,effect]) => document.querySelectorAll(selector).forEach(node => {
