@@ -1,15 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190" role="img" aria-labelledby="title">
-<title id="title">Sanad Bin Bixel geometric mark</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" role="img" aria-labelledby="title desc">
+<title id="title">SBP — Sanad Bin Bixel</title><desc id="desc">Interlocking isometric SBP monogram in coral, orange and gold.</desc>
 <defs>
- <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f17b59"/><stop offset="1" stop-color="#c94f43"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d58b"/><stop offset="1" stop-color="#d69a4b"/></linearGradient>
+ <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8c57"/><stop offset="1" stop-color="#d94e45"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd879"/><stop offset="1" stop-color="#f39a43"/></linearGradient>
+ <linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eaedb"/><stop offset="1" stop-color="#397aa9"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<path d="M110 8 204 62 110 116 16 62Z" fill="#282724" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round"/>
-<path d="M16 62 110 116 110 184 16 130Z" fill="#242321" stroke="#d9b46f" stroke-width="3" stroke-linejoin="round"/>
-<path d="M204 62 110 116 110 184 204 130Z" fill="#171817" stroke="#d9b46f" stroke-width="3" stroke-linejoin="round"/>
-<path d="M110 26 175 63 110 101 45 63Z" fill="none" stroke="url(#coral)" stroke-width="15" stroke-linejoin="miter"/>
-<path d="M44 76 99 108 99 157 44 125Z" fill="none" stroke="url(#coral)" stroke-width="15" stroke-linejoin="miter"/>
-<path d="M176 76 121 108 121 157" fill="none" stroke="url(#gold)" stroke-width="15" stroke-linejoin="miter"/>
-<path d="M121 157 175 126" fill="none" stroke="url(#coral)" stroke-width="15" stroke-linecap="square"/>
-<path d="M66 88 99 107M154 88 121 107" stroke="#f3dfb2" stroke-width="2" opacity=".85"/>
+<g filter="url(#shadow)" stroke="#18232d" stroke-width="5" stroke-linejoin="round">
+ <!-- architectural top diamond -->
+ <path d="M210 22 374 112 210 204 46 112Z" fill="#fff4df"/>
+ <path d="M210 22 374 112 210 204 210 165 315 106 210 48 105 106 105 126 70 107Z" fill="url(#b)"/>
+ <!-- S ribbon on left face -->
+ <path d="M70 128 70 107 105 126 105 145 175 184 175 204 105 244 70 224 140 184Z" fill="url(#s)"/>
+ <path d="M70 224 105 244 175 204 175 244 105 284 70 264Z" fill="#d94e45"/>
+ <!-- B central extrusion -->
+ <path d="M175 145 210 165 210 286 175 266Z" fill="#263b48"/>
+ <path d="M175 145 245 184 245 204 210 224 245 244 245 264 175 305 175 266 210 246 175 226Z" fill="url(#b)"/>
+ <!-- P right vertical and bowl -->
+ <path d="M245 184 280 164 350 125 350 145 315 165 315 204 280 224 280 185Z" fill="url(#p)"/>
+ <path d="M280 224 315 204 315 264 280 284Z" fill="#315f7d"/>
+ <!-- extruded lower faces -->
+ <path d="M70 264 105 284 175 244 175 266 105 306 70 286Z" fill="#b9473d"/>
+ <path d="M175 266 210 286 280 245 280 284 210 325 175 305Z" fill="#d28b38"/>
+ <path d="M280 284 315 264 315 204 350 184 350 284 315 304 280 324Z" fill="#244b66"/>
+</g>
+<g fill="none" stroke="#fff8e8" stroke-width="3" opacity=".82">
+ <path d="M105 126 175 165 175 184M210 48 315 106 315 125M245 204 280 224M105 244 140 264"/>
+</g>
 </svg>
