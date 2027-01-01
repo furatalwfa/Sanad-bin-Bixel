@@ -246,3 +246,73 @@ footer{background:#201d38}
  .calc-sec{padding:82px 6%}
 }
 @media(prefers-reduced-motion:reduce){.kinetic-band:after{animation:none}}
+
+
+/* SANAD BIN BIXEL — official geometric identity system */
+:root{
+ --ink:#201f1c;--paper:#f4f0e5;--surface:#fffdf7;--muted:#716b60;
+ --coral:#df654e;--orange:#ef8a4b;--sun:#e6bd70;--blue:#343330;
+ --teal:#343330;--lilac:#d8c6a1;--pink:#e8b3a0;
+ --line:rgba(32,31,28,.16);
+}
+html,body{background:var(--paper);color:var(--ink)}
+#prog{background:linear-gradient(90deg,#d85d49,#ee8950,#e6bd70)}
+header{background:rgba(244,240,229,.92);border-color:rgba(32,31,28,.2);box-shadow:0 14px 42px rgba(35,30,24,.12)}
+.brand{gap:11px;color:var(--ink)}
+.brand-symbol{width:46px;height:42px;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(31,29,24,.15))}
+.brand-wordmark{display:flex;flex-direction:column;line-height:1.25}
+.brand-wordmark strong{font-size:15px;letter-spacing:-.04em}
+.brand-wordmark small{font-family:Arial,sans-serif;font-size:9px;letter-spacing:.17em;color:#6f675b}
+.brand-wordmark small b{color:var(--coral)}
+.mark{display:none}
+nav a:hover,.eyebrow,.slide-cat{color:var(--coral)}
+.btn{background:linear-gradient(115deg,#d85d49,#ed8950);box-shadow:0 10px 24px rgba(193,83,62,.24)}
+.btn:hover{background:linear-gradient(115deg,#c94e3f,#df7442)}
+.hero{background:#f4f0e5}
+.hero:before{background:linear-gradient(90deg,rgba(244,240,229,.97) 0%,rgba(244,240,229,.9) 43%,rgba(244,240,229,.24) 100%),url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2200&q=88") center/cover}
+.hero:after{background:radial-gradient(circle at 35% 35%,rgba(230,189,112,.62),rgba(223,101,78,.28) 40%,transparent 72%)}
+.hero .wrap:before{background:linear-gradient(140deg,rgba(223,101,78,.2),rgba(230,189,112,.16))}
+.orb-1{background:#df654e;box-shadow:0 0 35px rgba(223,101,78,.35)}
+.orb-2{background:#d4a45f;box-shadow:0 0 30px rgba(212,164,95,.35)}
+.badge-live{border-color:rgba(32,31,28,.15);color:#514c43}
+.dot-em{background:#df654e;box-shadow:0 0 0 5px rgba(223,101,78,.14)}
+.grad-text{background:linear-gradient(100deg,#c94f43,#e77d4c 52%,#d5a956);background-clip:text;-webkit-background-clip:text}
+.grad-text:after{border-color:#d85d49}
+.hero p.lead{color:#5f594f}
+.kinetic-band{background:linear-gradient(108deg,#c95746,#e8754c 52%,#d9a354)}
+.kinetic-band .k-row i{background:#f4dfad}
+.stack-section{background:linear-gradient(145deg,#f4f0e5 0%,#eee7d8 52%,#f7eee5 100%)}
+.stack-section:before{background:radial-gradient(circle,rgba(223,101,78,.16),transparent 70%)}
+.c-1{background:linear-gradient(120deg,#fffdf7 35%,#f1ded1)}
+.c-2{background:linear-gradient(120deg,#fffdf7 35%,#e7dfd0)}
+.c-3{background:linear-gradient(120deg,#fffdf7 35%,#e6e1d6)}
+.c-4{background:linear-gradient(120deg,#fffdf7 35%,#f0e1c3)}
+.card-3d{border-color:rgba(32,31,28,.14);box-shadow:0 18px 55px rgba(48,39,29,.09)}
+.card-3d:hover{box-shadow:0 28px 65px rgba(48,39,29,.15)}
+.visual-widget{background:#292824;box-shadow:0 16px 38px rgba(32,31,28,.2)}
+.bar-anim i{background:linear-gradient(90deg,#e6bd70,#df654e)}
+.h-scroll-outer{background:#242320}
+.h-scroll-sticky{background:linear-gradient(135deg,#242320 0%,#302e29 62%,#4a342d 100%)}
+.h-scroll-sticky:before{background:radial-gradient(circle at 88% 14%,rgba(230,189,112,.2),transparent 27%),radial-gradient(circle at 8% 86%,rgba(223,101,78,.15),transparent 28%)}
+.h-scroll-sticky .eyebrow,.slide-cat{color:#e6bd70}
+.slide-card{background:rgba(244,240,229,.08);border-color:rgba(230,189,112,.28);box-shadow:0 22px 70px rgba(0,0,0,.28)}
+.sp-btn.on{background:#e6bd70;border-color:#e6bd70;color:#242320}
+.ui-canvas:after{background:linear-gradient(130deg,rgba(24,23,21,.12),rgba(24,23,21,.76))}
+.ui-top{background:rgba(32,31,28,.58)}
+.ui-note{background:rgba(244,240,229,.94);color:#302e29}
+.calc-sec{background:linear-gradient(118deg,#f4ead9 0%,#f2d9cb 48%,#ead7c8 100%)}
+.calc-sec:before{background:linear-gradient(90deg,#f4ead9 0%,rgba(242,217,203,.78) 28%,rgba(242,217,203,.12) 100%),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85") center/cover}
+.calc-sec:after{background:radial-gradient(circle,rgba(223,101,78,.17),transparent 70%)}
+.calc-sec .eyebrow{color:#bd4f40}
+.calc-sec h2{color:#292722}
+.est-grid{background:rgba(255,253,247,.93);border-color:rgba(255,255,255,.82);box-shadow:0 25px 70px rgba(74,48,34,.13)}
+.est-grid .chip.on{background:#302e29;border-color:#302e29}
+.sum-box{background:linear-gradient(145deg,#282724,#494039 72%,#b95b48);box-shadow:0 20px 45px rgba(64,43,36,.24)}
+.sum-box .price{color:#f2d18b}
+footer{background:linear-gradient(112deg,#242320,#302e29 68%,#633c32);color:#f4f0e5}
+footer:before{border-color:rgba(230,189,112,.24);box-shadow:0 0 0 25px rgba(230,189,112,.045),0 0 0 55px rgba(230,189,112,.025)}
+#sbb-fab{background:#292824}
+#sbb-studio{border-left-color:#df654e}
+.st-tab.on,.st-card h4{color:#df654e}.st-tab.on{border-bottom-color:#df654e}
+.st-btn:hover{background:#df654e;border-color:#df654e}.st-btn-acc{background:#df654e}
+@media(max-width:560px){.brand-symbol{width:39px;height:36px}.brand-wordmark strong{font-size:12px}.brand-wordmark small{font-size:7px}}
