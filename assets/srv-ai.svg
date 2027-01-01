@@ -1,0 +1,14 @@
+<svg xmlns="http://w3.org" viewBox="0 0 600 320">
+  <rect width="600" height="320" fill="#ECFDF5"/>
+  <circle cx="300" cy="160" r="96" fill="#064E3B" fill-opacity="0.08" stroke="#10B981" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="300" cy="160" r="54" fill="#064E3B"/>
+  <text x="300" y="169" text-anchor="middle" fill="#F3CA52" font-family="Arial" font-weight="bold" font-size="26">AI</text>
+  <rect x="70" y="56" width="130" height="52" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <rect x="400" y="56" width="130" height="52" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <rect x="70" y="212" width="130" height="52" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <rect x="400" y="212" width="130" height="52" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <line x1="200" y1="82" x2="255" y2="128" stroke="#10B981" stroke-width="2.5"/>
+  <line x1="400" y1="82" x2="345" y2="128" stroke="#10B981" stroke-width="2.5"/>
+  <line x1="200" y1="238" x2="255" y2="192" stroke="#10B981" stroke-width="2.5"/>
+  <line x1="400" y1="238" x2="345" y2="192" stroke="#10B981" stroke-width="2.5"/>
+</svg>
