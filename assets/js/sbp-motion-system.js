@@ -7,9 +7,9 @@
 
  // Floating source-code windows create a visible engineering atmosphere.
  const snippets=[
-  'const experience = {\\n  clarity: true,\\n  motion: "intentional",\\n  outcome: <span class="code-val">"measurable"</span>\\n};\\n\\n<span class="code-fn">render</span>(experience);',
-  'function <span class="code-fn">morph</span>(shape, target) {\\n  return <span class="code-key">transition</span>(shape, target, {\\n    duration: 920,\\n    easing: "cubic-bezier(.2,.75,.18,1)"\\n  });\\n}',
-  'const <span class="code-key">layout</span> = await compose({\\n  image: <span class="code-val">"move"</span>,\\n  typography: "kinetic",\\n  geometry: "organic"\\n});'
+  'const experience = {\n  clarity: true,\n  motion: "intentional",\n  outcome: <span class="code-val">"measurable"</span>\n};\n\n<span class="code-fn">render</span>(experience);',
+  'function <span class="code-fn">morph</span>(shape, target) {\n  return <span class="code-key">transition</span>(shape, target, {\n    duration: 920,\n    easing: "cubic-bezier(.2,.75,.18,1)"\n  });\n}',
+  'const <span class="code-key">layout</span> = await compose({\n  image: <span class="code-val">"move"</span>,\n  typography: "kinetic",\n  geometry: "organic"\n});'
  ];
  document.querySelectorAll(".hero,.stack-section,.h-scroll-outer,.calc-sec").forEach((section,index)=>{
   if(section.querySelector(".sbp-code-cloud"))return;
