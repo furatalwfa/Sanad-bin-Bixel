@@ -1,9 +1,0 @@
-{
-  "name": "sanad-bin-bixel",
-  "main": "worker.js",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
-  }
-}
