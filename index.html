@@ -1,568 +1,195 @@
 ﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سند بن بكسل | استوديو الهندسة الرقمية وتجربة المستخدم - الرياض</title>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
-  <style>
-    :root {
-      /* نظام الألوان الموزون: 75% محايدات، 20% أساسي، 5% مساعد */
-      --bg-dark: #090A0F;
-      --surface-dark: #11131C;
-      --border-dark: rgba(255, 255, 255, 0.08);
-      --bg-light: #F7F8FA;
-      --surface-light: #FFFFFF;
-      --border-light: rgba(15, 23, 42, 0.09);
-      --text-on-dark: #F8FAFC;
-      --muted-on-dark: #94A3B8;
-      --text-on-light: #0F172A;
-      --muted-on-light: #475569;
-      --accent: #FF4D2D;
-      --accent-glow: rgba(255, 77, 45, 0.28);
-      --emerald: #00C896;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-family: 'IBM Plex Sans Arabic', sans-serif; background: var(--bg-dark); color: var(--text-on-dark); }
-    body { overflow-x: hidden; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-
-    /* مؤشر التقدم العلوي */
-    #scroll-progress {
-      position: fixed; top: 0; right: 0; height: 3px; width: 0%;
-      background: linear-gradient(90deg, var(--emerald), var(--accent));
-      z-index: 9999; transition: width 0.1s linear;
-    }
-
-    /* مؤشر المحطات الجانبي العائم (UXBERT Style Navigation) */
-    .story-rail {
-      position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
-      z-index: 900; display: flex; flex-direction: column; gap: 14px;
-      background: rgba(17, 19, 28, 0.75); backdrop-filter: blur(12px);
-      padding: 14px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.12);
-    }
-    .rail-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.25);
-      transition: all 0.4s var(--ease-out-expo); position: relative; cursor: pointer; border: none;
-    }
-    .rail-dot.active { background: var(--accent); transform: scale(1.4); box-shadow: 0 0 12px var(--accent); }
-    .rail-dot::after {
-      content: attr(data-label); position: absolute; left: 24px; top: 50%; transform: translateY(-50%);
-      background: #0F172A; color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 6px;
-      white-space: nowrap; opacity: 0; pointer-events: none; transition: 0.25s; border: 1px solid rgba(255,255,255,0.1);
-    }
-    .rail-dot:hover::after { opacity: 1; left: 28px; }
-
-    /* الهيدر الزجاجي */
-    header {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      width: min(1240px, 92%); z-index: 1000;
-      background: rgba(13, 15, 23, 0.78); backdrop-filter: blur(18px);
-      border: 1px solid var(--border-dark); border-radius: 99px;
-      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between;
-      transition: all 0.4s var(--ease-out-expo);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; cursor: pointer; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #FF7A59);
-      display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 16px;
-      box-shadow: 0 8px 20px var(--accent-glow);
-    }
-    .brand-text strong { display: block; font-size: 16px; letter-spacing: -0.3px; }
-    .brand-text span { display: block; font-size: 10px; color: var(--muted-on-dark); letter-spacing: 1.5px; text-transform: uppercase; }
-
-    nav { display: flex; gap: 28px; }
-    nav a { color: var(--muted-on-dark); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.25s; }
-    nav a:hover { color: #fff; }
-
-    .btn-primary {
-      background: var(--accent); color: #fff; border: none; padding: 11px 22px;
-      border-radius: 99px; font-family: inherit; font-weight: 600; font-size: 14px;
-      cursor: pointer; transition: all 0.35s var(--ease-out-expo);
-      box-shadow: 0 8px 24px var(--accent-glow); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,77,45,0.45); }
-
-    .btn-ghost {
-      background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.14);
-      padding: 11px 22px; border-radius: 99px; font-family: inherit; font-weight: 500; font-size: 14px;
-      cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.3); }
-
-    /* القسم 1: الواجهة الافتتاحية الداكنة (Hero) */
-    .hero {
-      position: relative; min-height: 100vh; display: flex; align-items: center;
-      padding: 140px 5% 90px; background: var(--bg-dark); overflow: hidden;
-    }
-    #grid-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.65; }
-    .hero-glow {
-      position: absolute; width: 620px; height: 620px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,77,45,0.16) 0%, rgba(0,200,150,0.06) 45%, transparent 70%);
-      top: -120px; left: -100px; pointer-events: none; filter: blur(40px);
-    }
-    .container { width: min(1240px, 100%); margin: 0 auto; position: relative; z-index: 2; }
-
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(0, 200, 150, 0.1); border: 1px solid rgba(0, 200, 150, 0.25);
-      color: #6EE7B7; padding: 6px 16px; border-radius: 99px; font-size: 13px; margin-bottom: 28px;
-    }
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } }
-
-    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 48px; align-items: center; }
-    .hero h1 { font-size: clamp(2.4rem, 4.8vw, 4.3rem); font-weight: 700; line-height: 1.15; letter-spacing: -1px; margin-bottom: 24px; }
-    .hero h1 .highlight {
-      background: linear-gradient(90deg, #FF4D2D, #FF9472);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p.lead { font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: var(--muted-on-dark); max-width: 620px; margin-bottom: 36px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-
-    /* بطاقات الإحصائيات الهندسية */
-    .metrics-stack { display: grid; gap: 16px; }
-    .metric-card {
-      background: rgba(17, 19, 28, 0.85); backdrop-filter: blur(14px);
-      border: 1px solid var(--border-dark); border-radius: var(--radius-md);
-      padding: 24px; transition: 0.4s var(--ease-out-expo);
-    }
-    .metric-card:hover { border-color: rgba(255,77,45,0.4); transform: translateX(6px); }
-    .metric-num { font-size: 2.4rem; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 8px; display: flex; align-items: baseline; gap: 6px; }
-    .metric-num span { color: var(--accent); font-size: 1.5rem; }
-    .metric-label { font-size: 13.5px; color: var(--muted-on-dark); }
-
-    /* شريط المبادئ المتحرك */
-    .marquee {
-      background: var(--accent); color: #fff; padding: 14px 0; overflow: hidden;
-      white-space: nowrap; font-weight: 600; font-size: 14px; letter-spacing: 0.3px;
-    }
-    .marquee-track { display: inline-flex; gap: 40px; animation: marquee 28s linear infinite; }
-    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
-
-    /* القسم 2: الانتقال إلى المساحة العاجية الفاتحة (75% تباين تحريري) */
-    .section-light {
-      background: var(--bg-light); color: var(--text-on-light);
-      padding: 110px 5%; position: relative;
-      border-top-left-radius: 36px; border-top-right-radius: 36px; margin-top: -20px; z-index: 5;
-    }
-    .eyebrow {
-      display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 1.5px; color: var(--accent); margin-bottom: 12px;
-    }
-    .section-title { font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.6px; margin-bottom: 16px; }
-    .section-sub { font-size: 1.1rem; color: var(--muted-on-light); max-width: 660px; margin-bottom: 56px; }
-
-    /* تخطيط التثبيت الجانبي وتكديس البطاقات (Sticky Stacking Cards - UXBERT Style) */
-    .sticky-split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: start; }
-    .sticky-sidebar { position: sticky; top: 120px; }
-    .cards-column { display: flex; flex-direction: column; gap: 28px; }
-    .stack-card {
-      position: sticky; background: var(--surface-light);
-      border: 1px solid var(--border-light); border-radius: var(--radius-lg);
-      padding: 36px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
-      transition: transform 0.4s var(--ease-out-expo);
-    }
-    .stack-card:nth-child(1) { top: 110px; }
-    .stack-card:nth-child(2) { top: 135px; }
-    .stack-card:nth-child(3) { top: 160px; }
-    .stack-card:nth-child(4) { top: 185px; }
-
-    .card-step {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 40px; height: 40px; border-radius: 12px; background: #FFF1EE;
-      color: var(--accent); font-weight: 700; font-size: 15px; margin-bottom: 20px;
-    }
-    .stack-card h3 { font-size: 1.45rem; margin-bottom: 12px; color: var(--text-on-light); }
-    .stack-card p { color: var(--muted-on-light); font-size: 15.5px; margin-bottom: 20px; }
-.tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill-tag { background: #F1F5F9; color: #334155; font-size: 12.5px; padding: 5px 12px; border-radius: 99px; font-weight: 500; }
-/* القسم 3: استعراض الأعمال التفاعلي الحي (Interactive Case Studies Showcase) */
-.showcase-section { background: var(--bg-dark); color: var(--text-on-dark); padding: 120px 5%; position: relative; }
-.showcase-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: center; }
-.project-list { display: flex; flex-direction: column; gap: 14px; }
-.project-tab {
-text-align: right; background: rgba(255,255,255,0.03); border: 1px solid var(--border-dark);
-border-radius: var(--radius-md); padding: 22px 24px; cursor: pointer;
-transition: all 0.4s var(--ease-out-expo); color: inherit; font-family: inherit;
-position: relative; overflow: hidden;
-}
-.project-tab:hover { background: rgba(255,255,255,0.06); }
-.project-tab.active {
-background: var(--surface-dark); border-color: var(--accent);
-box-shadow: 0 16px 40px rgba(0,0,0,0.4); transform: translateX(-8px);
-}
-.project-tab .p-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
-.project-tab h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
-.project-tab p { font-size: 13.5px; color: var(--muted-on-dark); }
-/* إطار المتصفح التفاعلي الحي (Live Viewport Mockup) */
-.browser-stage {
-background: var(--surface-dark); border: 1px solid rgba(255,255,255,0.14);
-border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.65);
-transition: all 0.5s var(--ease-out-expo);
-}
-.browser-bar {
-background: #181B26; padding: 14px 20px; display: flex; align-items: center;
-justify-content: space-between; border-bottom: 1px solid var(--border-dark);
-}
-.browser-dots { display: flex; gap: 7px; }
-.browser-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); }
-.browser-dots span:nth-child(1) { background: #FF5F56; }
-.browser-dots span:nth-child(2) { background: #FFBD2E; }
-.browser-dots span:nth-child(3) { background: #27C93F; }
-.browser-url {
-background: rgba(0,0,0,0.35); padding: 5px 16px; border-radius: 99px;
-font-size: 12px; color: var(--muted-on-dark); direction: ltr; max-width: 280px;
-overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.viewport-frame { position: relative; height: 420px; background: #0D0F17; overflow: hidden; }
-.viewport-frame iframe {
-width: 142.85%; height: 142.85%; border: none;
-transform: scale(0.7); transform-origin: top right;
-transition: opacity 0.4s ease;
-}
-.case-footer {
-padding: 24px 28px; background: #131622; display: flex; flex-wrap: wrap;
-align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border-dark);
-}
-.case-impact strong { display: block; font-size: 14px; color: #fff; }
-.case-impact span { font-size: 13px; color: var(--emerald); }
-/* القسم 4: حاسبة التكلفة التفاعلية الذكية */
-.estimator-box {
-background: var(--surface-light); border: 1px solid var(--border-light);
-border-radius: var(--radius-lg); padding: 48px; box-shadow: 0 24px 60px rgba(15,23,42,0.06);
-display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px;
-}
-.chip-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 28px; }
-.est-chip {
-padding: 10px 18px; border-radius: 99px; border: 1px solid #CBD5E1; background: #fff;
-color: #1E293B; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.25s;
-}
-.est-chip.selected { background: var(--text-on-light); color: #fff; border-color: var(--text-on-light); }
-.summary-panel {
-background: var(--bg-dark); color: #fff; border-radius: var(--radius-md);
-padding: 32px; display: flex; flex-direction: column; justify-content: space-between;
-}
-.est-price { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 12px 0; }
-.input-field {
-width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15);
-background: rgba(255,255,255,0.06); color: #fff; font-family: inherit; font-size: 14px; margin-bottom: 12px;
-}
-.input-field::placeholder { color: #94A3B8; }
-/* الفوتر */
-footer { background: #06070A; color: var(--muted-on-dark); padding: 64px 5% 36px; border-top: 1px solid var(--border-dark); }
-.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid var(--border-dark); }
-/* حركة الظهور الانسيابي */
-.reveal { opacity: 0; transform: translateY(28px); transition: all 0.8s var(--ease-out-expo); }
-.reveal.in-view { opacity: 1; transform: translateY(0); }
-@media (max-width: 960px) {
-.hero-grid, .sticky-split, .showcase-grid, .estimator-box { grid-template-columns: 1fr; }
-.sticky-sidebar { position: static; }
-.stack-card { position: static !important; }
-.story-rail, nav { display: none; }
-.viewport-frame { height: 320px; }
-}
-
-
-س
-
-سند بن بكسل
-SANAD BIN BIXEL STUDIO
-
-
-
-القدرات الإبداعية
-أعمالنا المختارة
-حاسبة التكلفة
-
-ابدأ مشروعك ←
-الرياض • استوديو هندسة المنتجات وتجربة المستخدم
-
-نُهندس تجارب رقمية نابضة بالحياة ترفع قيمة علامتك.
-في سند بن بكسل، نرفض القوالب الجامدة؛ نصمم ونطوّر مواقع ومنصات رقمية تجمع بين صرامة الهوية البصرية، سلاسة الحركة، وسرعة الأداء التجاري.
-استكشف أعمالنا الحية
-قدّر تكلفة مشروعك
-
-0%
-تصميم مخصص مبني على أبحاث تجربة المستخدم وتباين الهوية
-
-
-0%
-معدل سرعة الاستجابة والأداء البصري عبر جميع الشاشات
-
-
-0 أسابيع
-متوسط إطلاق النسخة الأولى المتكاملة جاهزة للنمو
-
-
-✦ هندسة واجهات وتجربة مستخدم UI/UX
-✦ بناء أنظمة الهوية البصرية المتكاملة
-✦ تطوير المواقع والمتاجر عالية التحويل
-✦ تصميم تفاعلي موجه لرفع المبيعات
-✦ هندسة واجهات وتجربة مستخدم UI/UX
-✦ بناء أنظمة الهوية البصرية المتكاملة
-✦ تطوير المواقع والمتاجر عالية التحويل
-✦ تصميم تفاعلي موجه لرفع المبيعات
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سند بن بكسل | استوديو الهندسة الرقمية وتجربة المستخدم</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--dark:#090A0F;--card-d:#12141E;--light:#F7F8FA;--accent:#FF4D2D;--emerald:#00C896;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--dark);color:#F8FAFC}
+body{overflow-x:hidden;line-height:1.6}
+#prog{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--emerald),var(--accent));z-index:999}
+.rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:14px;background:rgba(18,20,30,.8);backdrop-filter:blur(10px);padding:14px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.1)}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);border:0;cursor:pointer;transition:.3s;position:relative}
+.dot.active{background:var(--accent);transform:scale(1.4);box-shadow:0 0 12px var(--accent)}
+.dot::after{content:attr(data-t);position:absolute;left:24px;top:50%;transform:translateY(-50%);background:#0F172A;color:#fff;font-size:12px;padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.dot:hover::after{opacity:1}
+header{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1200px,92%);z-index:100;background:rgba(13,15,23,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:99px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#FF7A59);display:grid;place-items:center;font-weight:700;box-shadow:0 8px 20px rgba(255,77,45,.3)}
+nav{display:flex;gap:26px}
+nav a{color:#94A3B8;text-decoration:none;font-size:14px;transition:.2s}
+nav a:hover{color:#fff}
+.btn{background:var(--accent);color:#fff;border:0;padding:11px 22px;border-radius:99px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.3s var(--ease);box-shadow:0 8px 24px rgba(255,77,45,.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,77,45,.45)}
+.btn-o{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.15);padding:11px 22px;border-radius:99px;text-decoration:none;font-size:14px;transition:.3s}
+.btn-o:hover{background:rgba(255,255,255,.12)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:135px 5% 80px;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.wrap{width:min(1200px,100%);margin:0 auto;position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:9px;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.25);color:#6EE7B7;padding:6px 15px;border-radius:99px;font-size:13px;margin-bottom:24px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald);animation:p 2s infinite}
+@keyframes p{50%{transform:scale(1.6);opacity:.4}}
+.h-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:44px;align-items:center}
+h1{font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.15;margin-bottom:22px}
+h1 span{background:linear-gradient(90deg,#FF4D2D,#FF9472);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lead{font-size:1.15rem;color:#94A3B8;max-width:600px;margin-bottom:32px}
+.m-card{background:rgba(18,20,30,.85);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;margin-bottom:14px;transition:.3s}
+.m-card:hover{border-color:rgba(255,77,45,.45);transform:translateX(6px)}
+.m-num{font-size:2.2rem;font-weight:700;line-height:1;margin-bottom:6px}
+.m-num b{color:var(--accent)}
+.marq{background:var(--accent);color:#fff;padding:13px 0;overflow:hidden;white-space:nowrap;font-weight:600;font-size:14px}
+.marq div{display:inline-flex;gap:40px;animation:mq 25s linear infinite}
+@keyframes mq{100%{transform:translateX(50%)}}
+.light{background:var(--light);color:#0F172A;padding:100px 5%;border-radius:32px 32px 0 0;margin-top:-18px;position:relative;z-index:5}
+.eye{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1.5px;display:block;margin-bottom:10px}
+h2{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.2;margin-bottom:16px}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.stick{position:sticky;top:115px}
+.scard{position:sticky;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:22px;padding:32px;margin-bottom:24px;box-shadow:0 18px 45px rgba(15,23,42,.06)}
+.scard:nth-child(1){top:110px}.scard:nth-child(2){top:135px}.scard:nth-child(3){top:160px}.scard:nth-child(4){top:185px}
+.step{width:38px;height:38px;border-radius:10px;background:#FFF1EE;color:var(--accent);display:grid;place-items:center;font-weight:700;margin-bottom:16px}
+.scard p{color:#475569;margin-top:8px}
+.dark-sec{background:var(--dark);color:#fff;padding:110px 5%}
+.sh-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;margin-top:40px}
+.ptab{width:100%;text-align:right;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;margin-bottom:12px;color:#fff;font-family:inherit;cursor:pointer;transition:.3s var(--ease)}
+.ptab.active{background:var(--card-d);border-color:var(--accent);transform:translateX(-8px);box-shadow:0 15px 35px rgba(0,0,0,.4)}
+.ptab small{color:var(--accent);font-weight:600;display:block;margin-bottom:4px}
+.ptab p{color:#94A3B8;font-size:13.5px;margin-top:4px}
+.stage{background:var(--card-d);border:1px solid rgba(255,255,255,.12);border-radius:22px;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,.6)}
+.bbar{background:#181B26;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+.bdots{display:flex;gap:6px}.bdots i{width:10px;height:10px;border-radius:50%;display:block}
+.vframe{height:400px;overflow:hidden;background:#0B0D14}
+.vframe iframe{width:142.85%;height:142.85%;border:0;transform:scale(.7);transform-origin:top right;transition:.3s}
+.cfoot{padding:20px 24px;background:#141724;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.est{background:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;box-shadow:0 20px 50px rgba(15,23,42,.06)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}
+.chip{padding:9px 16px;border-radius:99px;border:1px solid #CBD5E1;background:#fff;font-family:inherit;cursor:pointer;transition:.2s}
+.chip.on{background:#0F172A;color:#fff;border-color:#0F172A}
+.sum{background:var(--dark);color:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.price{font-size:2.4rem;font-weight:700;color:var(--accent);margin:10px 0}
+.inp{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;margin-bottom:10px}
+footer{background:#050608;color:#94A3B8;padding:50px 5% 30px;border-top:1px solid rgba(255,255,255,.08)}
+.rev{opacity:0;transform:translateY(24px);transition:.7s var(--ease)}.rev.in{opacity:1;transform:none}
+@media(max-width:920px){.h-grid,.split,.sh-grid,.est{grid-template-columns:1fr}.stick,.scard{position:static!important}.rail,nav{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<aside class="rail">
+  <button class="dot active" data-s="hero" data-t="01. الرؤية"></button>
+  <button class="dot" data-s="cap" data-t="02. المنهجية"></button>
+  <button class="dot" data-s="work" data-t="03. أعمالنا الحية"></button>
+  <button class="dot" data-s="calc" data-t="04. احسب مشروعك"></button>
+</aside>
+<header>
+  <a href="#hero" class="brand"><div class="mark">س</div><div><strong>سند بن بكسل</strong><small style="display:block;font-size:10px;color:#94A3B8">SANAD BIN BIXEL</small></div></a>
+  <nav><a href="#cap">المنهجية</a><a href="#work">أعمالنا الحية</a><a href="#calc">حاسبة التكلفة</a></nav>
+  <a href="#calc" class="btn">ابدأ مشروعك ←</a>
+</header>
+<section class="hero" id="hero">
+  <canvas id="cv"></canvas>
+  <div class="wrap h-grid">
+    <div class="rev in">
+      <div class="pill"><span class="pulse"></span>الرياض • استوديو هندسة المنتجات وتجربة المستخدم</div>
+      <h1>نُهندس تجارب رقمية <span>نابضة بالحياة</span> ترفع قيمة علامتك.</h1>
+      <p class="lead">في <strong>سند بن بكسل</strong>، نرفض القوالب الجامدة؛ نصمم ونطوّر منصات رقمية تجمع بين صرامة الهوية البصرية، سلاسة الحركة، وسرعة الأداء التجاري.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#work" class="btn">استكشف أعمالنا الحية</a>
+        <a href="#calc" class="btn-o">قدّر تكلفة مشروعك</a>
+      </div>
+    </div>
+    <div class="rev in">
+      <div class="m-card"><div class="m-num" data-n="100">0<b>%</b></div><small style="color:#94A3B8">تصميم مخصص مبني على أبحاث تجربة المستخدم وتباين الهوية</small></div>
+      <div class="m-card"><div class="m-num" data-n="98">0<b>%</b></div><small style="color:#94A3B8">معدل سرعة الاستجابة والأداء البصري عبر جميع الشاشات</small></div>
+      <div class="m-card"><div class="m-num" data-n="3">0<b> أسابيع</b></div><small style="color:#94A3B8">متوسط إطلاق النسخة الأولى المتكاملة جاهزة للنمو</small></div>
+    </div>
+  </div>
+</section>
+✦ هندسة واجهات UI/UX✦ بناء الهوية البصرية✦ مواقع عالية التحويل✦ تجربة تفاعلية✦ هندسة واجهات UI/UX✦ بناء الهوية البصرية✦ مواقع عالية التحويل✦ تجربة تفاعلية
 01 / منهجية العمل
 تصميم يرتكز على الرسالة، لا على الزخرفة.
-نطبق قواعد بناء الأنظمة البصرية وتجربة المستخدم لضمان أن كل بكسل في موقعك يؤدي وظيفة واضحة: التمييز، التنظيم، والإقناع.
+نطبق قواعد بناء الأنظمة البصرية وتجربة المستخدم لضمان أن كل بكسل يؤدي وظيفة واضحة: التمييز، التنظيم، والإقناع.
 احجز استشارة لمشروعك
-01
-بناء الهوية البصرية والنظام اللوني
-نبتعد عن العشوائية ونبني لك نظاماً لونياً متوازناً يميّزك عن منافسيك في السوق السعودي ويضمن وضوح القراءة على كل شاشة.
-دليل الهوية
-نظام الألوان
-الخطوط العربية
-
-02
-هندسة تجربة المستخدم (UX Architecture)
-نرسم رحلة العميل منذ اللحظة الأولى لدخوله الموقع وحتى إتمام الطلب أو الحجز بأقل عدد ممكن من النقرات.
-تحليل رحلة العميل
-النماذج التفاعلية
-رفع التحويلات
-
-03
-تصميم الواجهات الحركية (Interactive UI)
-نمنح موقعك روحاً عصرية عبر الانتقالات الانسيابية، التجاوب الدقيق مع التمرير، وتصميم يليق بمكانة شركتك.
-Motion Design
-واجهات متجاوبة
-تباين بصري
-
-04
-التطوير والإطلاق السحابي الفائق
-نحوّل التصميم إلى كود نظيف فائق السرعة مع ربط كامل بخرائط جوجل، واتساب، ونماذج استقبال طلبات العملاء.
-أداء فائق السرعة
-تهيئة SEO
-استضافة سحابية
 
 
+01بناء الهوية والنظام اللونينظام لوني متوازن يميّزك عن منافسيك في السوق السعودي ويضمن وضوح القراءة على كل شاشة.
+02هندسة تجربة المستخدم (UX)رسم رحلة العميل منذ اللحظة الأولى وحتى إتمام الطلب بأقل عدد ممكن من النقرات.
+03تصميم الواجهات الحركيةانتقالات انسيابية وتجاوب دقيق مع التمرير يمنح موقعك روحاً عصرية تليق باسم شركتك.
+04التطوير والإطلاق السحابيكود نظيف فائق السرعة مع ربط كامل بخرائط جوجل، واتساب، ونماذج استقبال العملاء.
 
 02 / دراسات حالة حية
 أعمالنا تتحدث بالنتائج والمعاينة المباشرة
-اختر أي مشروع من القائمة لاستعراض التصميم الحي وتصفحه مباشرة داخل المنصة.
-الرياض • العناية المتقدمة بالسيارات01
-CELSUS CAR CARE
-منصة متكاملة لحجز خدمات الـ PPF والنانو سيراميك مع إبراز تقييمات العملاء الحقيقية.
-الرياض • الخدمات اللوجستية والمعدات02
-آجاركم - AJAR COM
-منصة رقمية لتأجير المعدات الصناعية والزراعية والمنزلية بواجهة سريعة وسهلة التصفح.
-الرياض • خدمات السيارات03
-أوتو7 - AUTO7
-هوية رقمية تبرز دقة التلميع وحماية الطلاء مع ربط مباشر بالموقع الجغرافي والتواصل.
-إسطنبول • التجارة الإلكترونية04
-Crochet by Seba
-متجر إلكتروني أنيق للمنتجات اليدوية والإكسسوارات يدعم الاستعراض السريع والطلبات الخاصة.
+
+
+الرياض • العناية بالسياراتCELSUS CAR CAREمنصة حجز خدمات PPF والنانو سيراميك مع إبراز تقييمات العملاء.
+الرياض • المعدات والخدماتآجاركم - AJAR COMمنصة تأجير المعدات الصناعية والزراعية والمنزلية بواجهة سريعة.
+الرياض • خدمات السياراتأوتو7 - AUTO7هوية رقمية تبرز دقة التلميع وحماية الطلاء مع ربط مباشر بالخرائط.
+إسطنبول • متجر إلكترونيCrochet by Sebaمتجر للمنتجات اليدوية والإكسسوارات يدعم الاستعراض السريع والطلبات.
+
+
+
+
 site123.me
 فتح الموقع ↗
 
 
 
-
-
-
-CELSUS CAR CARE — لأنك تستحق الأفضل
-✦ تصميم موجه لبناء الثقة وتحويل الزوار إلى حجوزات مباشرة
-
+CELSUS CAR CARE — لأنك تستحق الأفضل✦ تصميم موجه لبناء الثقة وتحويل الزوار إلى حجوزات
 زيارة المشروع الكامل
 
 
 
 03 / ابدأ رحلتك معنا
 صمّم باقة مشروعك واحصل على تقدير فوري
-١. ما نوع المشروع الذي تخطط لإطلاقه؟
+
+
+١. نوع المشروع:
+
 موقع تعريفي لشركة
 متجر إلكتروني متكامل
 منصة خدمات وحجوزات
-هوية بصرية + واجهة UI/UX
-٢. إضافات تعزز قوة مشروعك:
+هوية بصرية + UI/UX
+
+٢. إضافات اختيارية:
+
 + نظام حجز ومواعيد
 + هوية بصرية كاملة
 + لغتين (عربي / إنجليزي)
-+ كتابة محتوى تسويقي
+
+
+
 
 التكلفة التقديرية المبدئية
 3,500 ر.س
-يشمل التصميم المتجاوب، الربط السحابي، والدعم الفني بعد الإطلاق.
-إرسال طلب المشروع الآن
 
 
 
 
-سند بن بكسل — Sanad bin Bixel
-استوديو سعودي متخصص في هندسة الهويات الرقمية، تجربة المستخدم، وتطوير المواقع عالية الأداء.
-المقر الرئيسي
-المملكة العربية السعودية — الرياض
-© 2027 سند بن بكسل. جميع الحقوق محفوظة.
-صُمم وهُندس بمعايير تجربة المستخدم الحديثة
+إرسال طلب المشروع
 
 
-// 1. شبكة النقاط الهندسية التفاعلية في الخلفية
-(function() {
-const canvas = document.getElementById('grid-canvas');
-const ctx = canvas.getContext('2d');
-let w, h, pts = [];
-const mouse = { x: -999, y: -999 };
-function resize() {
-w = canvas.width = window.innerWidth;
-h = canvas.height = window.innerHeight;
-pts = Array.from({ length: Math.min(55, Math.floor(w / 24)) }, () => ({
-x: Math.random() * w, y: Math.random() * h,
-vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45
-}));
-}
-window.addEventListener('resize', resize);
-window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-resize();
-function draw() {
-ctx.clearRect(0, 0, w, h);
-for (let i = 0; i < pts.length; i++) {
-const p = pts[i];
-p.x += p.vx; p.y += p.vy;
-if (p.x < 0 || p.x > w) p.vx *= -1;
-if (p.y < 0 || p.y > h) p.vy *= -1;
-ctx.fillStyle = 'rgba(255,255,255,0.35)';
-ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
-for (let j = i + 1; j < pts.length; j++) {
-const q = pts[j];
-const d = Math.hypot(p.x - q.x, p.y - q.y);
-if (d < 130) {
-ctx.strokeStyle = rgba(255, 77, 45, ${(1 - d / 130) * 0.22});
-ctx.lineWidth = 1;
-ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-}
-}
-const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-if (md < 160) {
-ctx.strokeStyle = rgba(0, 200, 150, ${(1 - md / 160) * 0.4});
-ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-}
-}
-requestAnimationFrame(draw);
-}
-draw();
-})();
-// 2. شريط التقدم + مؤشر التنقل الجانبي + عدادات الأرقام
-const progressBar = document.getElementById('scroll-progress');
-const sections = ['hero', 'capabilities', 'showcase', 'estimator'];
-const railDots = document.querySelectorAll('.rail-dot');
-railDots.forEach(dot => {
-dot.addEventListener('click', () => {
-document.getElementById(dot.dataset.target).scrollIntoView({ behavior: 'smooth' });
-});
-});
-window.addEventListener('scroll', () => {
-const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-progressBar.style.width = scrolled + '%';
-let current = 'hero';
-sections.forEach(id => {
-const el = document.getElementById(id);
-if (el && window.scrollY >= el.offsetTop - 260) current = id;
-});
-railDots.forEach(d => d.classList.toggle('active', d.dataset.target === current));
-});
-const io = new IntersectionObserver((entries) => {
-entries.forEach(entry => {
-if (entry.isIntersecting) {
-entry.target.classList.add('in-view');
-entry.target.querySelectorAll('[data-target]').forEach(numEl => {
-const target = Number(numEl.dataset.target);
-const suffix = numEl.innerHTML.replace(/[0-9]/g, '');
-let cur = 0;
-const step = Math.max(1, Math.ceil(target / 30));
-const timer = setInterval(() => {
-cur += step;
-if (cur >= target) { cur = target; clearInterval(timer); }
-numEl.innerHTML = cur + suffix;
-}, 30);
-});
-io.unobserve(entry.target);
-}
-});
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-// 3. استعراض الأعمال التفاعلي (تبديل المعاينة الحية لمواقعك الأربعة)
-const projects = [
-{
-url: 'site123.me',
-title: 'CELSUS CAR CARE — لأنك تستحق الأفضل',
-result: '✦ تصميم موجه لبناء الثقة وتحويل الزوار إلى حجوزات مباشرة'
-},
-{
-url: 'site123.me',
-title: 'آجاركم - AJAR COM — منصة تأجير المعدات',
-result: '✦ هيكلة واضحة للأقسام الصناعية والزراعية لتسريع طلبات التأجير'
-},
-{
-url: 'site123.me',
-title: 'أوتو7 - AUTO7 — العناية الاحترافية بالسيارات',
-result: '✦ تجربة بصرية تبرز جودة المواد المعتمدة مع ربط مباشر بالخرائط'
-},
-{
-url: 'site123.me',
-title: 'Crochet by Seba — متجر المنتجات اليدوية',
-result: '✦ واجهة عرض أنيقة تدعم تصفح المنتجات والطلبات المخصصة'
-}
-];
-const tabs = document.querySelectorAll('.project-tab');
-const iframe = document.getElementById('live-iframe');
-const liveUrl = document.getElementById('live-url');
-const liveExt = document.getElementById('live-ext-link');
-const caseTitle = document.getElementById('case-title');
-const caseResult = document.getElementById('case-result');
-const caseBtn = document.getElementById('case-btn');
-tabs.forEach(tab => {
-tab.addEventListener('click', () => {
-tabs.forEach(t => t.classList.remove('active'));
-tab.classList.add('active');
-const item = projects[Number(tab.dataset.index)];
-iframe.style.opacity = '0.25';
-setTimeout(() => {
-iframe.src = item.url;
-liveUrl.textContent = item.url;
-liveExt.href = item.url;
-caseTitle.textContent = item.title;
-caseResult.textContent = item.result;
-caseBtn.href = item.url;
-iframe.style.opacity = '1';
-}, 220);
-});
-});
-// 4. حاسبة التكلفة الفورية
-let basePrice = 3500;
-let addonPrice = 0;
-const totalEl = document.getElementById('total-price');
-function updateTotal() {
-totalEl.textContent = (basePrice + addonPrice).toLocaleString('en-US');
-}
-document.querySelectorAll('#type-chips .est-chip').forEach(chip => {
-chip.addEventListener('click', () => {
-document.querySelectorAll('#type-chips .est-chip').forEach(c => c.classList.remove('selected'));
-chip.classList.add('selected');
-basePrice = Number(chip.dataset.price);
-updateTotal();
-});
-});
-document.querySelectorAll('#addon-chips .est-chip').forEach(chip => {
-chip.addEventListener('click', () => {
-chip.classList.toggle('selected');
-addonPrice = Array.from(document.querySelectorAll('#addon-chips .est-chip.selected'))
-.reduce((sum, el) => sum + Number(el.dataset.add), 0);
-updateTotal();
-});
-});
-document.getElementById('quote-form').addEventListener('submit', e => {
-e.preventDefault();
-const name = document.getElementById('c-name').value.trim();
-document.getElementById('quote-msg').textContent = ✔ أهلاً بك يا ${name}، تم تسجيل تقدير مشروعك (${totalEl.textContent} ر.س) وسنتواصل معك قريباً.;
-e.target.reset();
-});
+
+
+
+سند بن بكسل — الرياض، المملكة العربية السعودية© 2027 جميع الحقوق محفوظة
+
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let w,h,pts=[],m={x:-999,y:-999};
+function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight;pts=Array.from({length:45},()=>({x:Math.random()w,y:Math.random()h,vx:(Math.random()-.5).4,vy:(Math.random()-.5).4}))}
+addEventListener('resize',rs);addEventListener('mousemove',e=>{m.x=e.clientX;m.y=e.clientY});rs();
+(function dr(){ctx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,6.28);ctx.fill();for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){ctx.strokeStyle=rgba(255,77,45,${(1-d/130)*.22});ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}const md=Math.hypot(p.x-m.x,p.y-m.y);if(md<150){ctx.strokeStyle=rgba(0,200,150,${(1-md/150)*.4});ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(m.x,m.y);ctx.stroke()}});requestAnimationFrame(dr)})();
+const dots=document.querySelectorAll('.dot'),secs=['hero','cap','work','calc'];
+dots.forEach(d=>d.onclick=()=>document.getElementById(d.dataset.s).scrollIntoView());
+addEventListener('scroll',()=>{document.getElementById('prog').style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight))*100+'%';let c='hero';secs.forEach(s=>{if(scrollY>=document.getElementById(s).offsetTop-250)c=s});dots.forEach(d=>d.classList.toggle('active',d.dataset.s===c))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n,sx=el.innerHTML.replace(/[0-9]/g,'');let c=0,st=Math.ceil(t/25),tm=setInterval(()=>{c+=st;if(c>=t){c=t;clearInterval(tm)}el.innerHTML=c+sx},30)});io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+const pr=[{u:'site123.me CAR CARE — لأنك تستحق الأفضل',r:'✦ تصميم موجه لبناء الثقة وتحويل الزوار إلى حجوزات'},{u:'site123.me - AJAR COM — منصة تأجير المعدات',r:'✦ هيكلة واضحة للأقسام الصناعية والزراعية لتسريع الطلبات'},{u:'site123.me - AUTO7 — العناية الاحترافية بالسيارات',r:'✦ تجربة بصرية تبرز جودة المواد المعتمدة مع ربط بالخرائط'},{u:'site123.me by Seba — متجر المنتجات اليدوية',r:'✦ واجهة عرض أنيقة تدعم تصفح المنتجات والطلبات المخصصة'}];
+document.querySelectorAll('.ptab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ptab').forEach(x=>x.classList.remove('active'));b.classList.add('active');const x=pr[+b.dataset.i];document.getElementById('liframe').src=x.u;document.getElementById('lurl').textContent=x.u;document.getElementById('lext').href=x.u;document.getElementById('ctitle').textContent=x.t;document.getElementById('cres').textContent=x.r;document.getElementById('cbtn').href=x.u});
+let bp=3500,ap=0;const up=()=>document.getElementById('tot').textContent=(bp+ap).toLocaleString('en-US');
+document.querySelectorAll('#tchips .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#tchips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');bp=+c.dataset.p;up()});
+document.querySelectorAll('#achips .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');ap=[...document.querySelectorAll('#achips .chip.on')].reduce((s,x)=>s+ +x.dataset.a,0);up()});
+document.getElementById('qform').onsubmit=e=>{e.preventDefault();document.getElementById('qmsg').textContent='✔ تم استلام طلبك بنجاح يا '+document.getElementById('cn').value+'!';e.target.reset()};
 
 
 
