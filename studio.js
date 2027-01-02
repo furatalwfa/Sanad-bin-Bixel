@@ -222,6 +222,7 @@
   pageSwitcher.onchange = () => {
     saveCurrentCache();
     currentPageKey = pageSwitcher.value;
+    persistWorkspace();
     loadPage(currentPageKey);
   };
 
@@ -235,6 +236,7 @@
     pageSwitcher.appendChild(el("option", { value: key, text: "صفحة: " + name }));
     pageSwitcher.value = key;
     currentPageKey = key;
+    persistWorkspace();
     loadPage(key);
   };
 
