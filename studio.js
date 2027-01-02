@@ -85,9 +85,59 @@
 
   const ICON_LIBRARY = ["📖", "🕌", "✨", "🌙", "🧭", "🎓", "💼", "🚀", "🩺", "🛍️", "🌿", "⭐", "💎", "🛡️", "📞", "✉️"];
 
+  const WORKSPACE_STORAGE_KEY = "sanad-studio-workspace:v1";
   let currentPages = JSON.parse(JSON.stringify(TEMPLATES.islamic.pages));
   let currentPageKey = "home";
   let renderedCache = {};
+
+  function restoreWorkspace() {
+    try {
+      const raw = localStorage.getItem(WORKSPACE_STORAGE_KEY);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (!saved || saved.version !== 1 || !saved.pages || typeof saved.pages !== "object") return false;
+      currentPages = saved.pages;
+      renderedCache = saved.renderedCache && typeof saved.renderedCache === "object" ? saved.renderedCache : {};
+      currentPageKey = typeof saved.currentPageKey === "string" && currentPages[saved.currentPageKey]
+        ? saved.currentPageKey : Object.keys(currentPages)[0] || "home";
+      Object.entries(currentPages).forEach(([key, blocks]) => {
+        if (key === "home" || key === "privacy" || key === "about") return;
+        const exists = Array.from(pageSwitcher.options).some(option => option.value === key);
+        if (!exists) {
+          const firstBlock = Array.isArray(blocks) ? blocks[0] : null;
+          const label = firstBlock && firstBlock.title ? firstBlock.title : "صفحة إضافية";
+          pageSwitcher.appendChild(el("option", { value: key, text: "صفحة: " + label }));
+        }
+      });
+      pageSwitcher.value = currentPageKey;
+      return true;
+    } catch (error) {
+      console.warn("تعذر استعادة مساحة العمل المحلية:", error);
+      return false;
+    }
+  }
+
+  function persistWorkspace() {
+    try {
+      localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify({
+        version: 1,
+        currentPageKey,
+        pages: currentPages,
+        renderedCache,
+        savedAt: new Date().toISOString()
+      }));
+      const status = document.querySelector(".sb-top-center span:last-child");
+      if (status) status.textContent = "حُفظت التغييرات محلياً";
+      return true;
+    } catch (error) {
+      const status = document.querySelector(".sb-top-center span:last-child");
+      if (status) status.textContent = "تعذّر الحفظ المحلي";
+      console.warn("تعذر حفظ مساحة العمل المحلية:", error);
+      return false;
+    }
+  }
+
+  restoreWorkspace();
 
   function buildPageDom(doc, blocks) {
     doc.body.replaceChildren();
@@ -147,6 +197,7 @@
     if (doc && doc.body) {
       doc.querySelectorAll(".sb-selected").forEach(x => x.classList.remove("sb-selected"));
       renderedCache[currentPageKey] = doc.body.innerHTML;
+      persistWorkspace();
     }
   }
 
@@ -163,7 +214,7 @@
       selectedElement.classList.add("sb-selected");
       if (document.querySelector(".sb-tab.active")?.dataset.tab === "inspector") renderTab("inspector");
     };
-    doc.body.oninput = () => { renderedCache[currentPageKey] = doc.body.innerHTML; };
+    doc.body.oninput = () => { renderedCache[currentPageKey] = doc.body.innerHTML; persistWorkspace(); };
   }
 
   loadPage("home");
@@ -180,6 +231,7 @@
     saveCurrentCache();
     const key = "page_" + Date.now();
     currentPages[key] = [{ tag: "article", title: name, sub: "محتوى صفحة " + name + " — انقر هنا للتعديل المباشر." }];
+    persistWorkspace();
     pageSwitcher.appendChild(el("option", { value: key, text: "صفحة: " + name }));
     pageSwitcher.value = key;
     currentPageKey = key;
@@ -204,7 +256,7 @@
 
   document.getElementById("btn-export-html").onclick = () => {
     saveCurrentCache();
-    const full = "<meta name=\x27viewport\x27 content=\x27width=device-width,initial-scale=1\x27>" + currentPageKey + "" + renderedCache[currentPageKey] + "";
+    const full = "<!doctype html><html lang=\x27ar\x27 dir=\x27rtl\x27><head><meta charset=\x27utf-8\x27><meta name=\x27viewport\x27 content=\x27width=device-width,initial-scale=1\x27><title>" + (pageSwitcher.options[pageSwitcher.selectedIndex]?.text || "موقعي") + "</title><style>body{margin:0;font-family:Tahoma,Arial,sans-serif;line-height:1.8}*{box-sizing:border-box}</style></head><body>" + (renderedCache[currentPageKey] || "") + "</body></html>";
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([full], { type: "text/html;charset=utf-8" }));
     a.download = currentPageKey + "-exported.html";
